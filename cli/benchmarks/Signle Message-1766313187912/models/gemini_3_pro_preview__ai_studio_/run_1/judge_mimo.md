@@ -5,10 +5,10 @@
 ```json
 {
   "length": 25,
-  "quality": 90,
-  "formatting": 80,
-  "latex": 0,
-  "listPenalty": 20,
+  "quality": 85,
+  "formatting": 90,
+  "latex": 50,
+  "listPenalty": 15,
   "overall": 0
 }
 ```

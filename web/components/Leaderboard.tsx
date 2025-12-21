@@ -106,7 +106,7 @@ export function Leaderboard({ models }: LeaderboardProps) {
                             </td>
                             <td className="py-4 px-4">
                                 <span className="font-bold font-mono text-neon-orange">
-                                    {(model.averageTokenCount || 0).toLocaleString()}
+                                    {Math.round(model.averageTokenCount || 0).toLocaleString('en-US')}
                                 </span>
                             </td>
                             <td className="py-4 px-4"><ScoreCell value={model.finalScores?.length || 0} /></td>

@@ -165,21 +165,32 @@ async function handleJudge() {
     if (!process.env.OPENROUTER_API_KEY) {
         console.log(chalk.yellow('\n⚠️  OPENROUTER_API_KEY not set. MiMo judge will fail.'));
     }
-    if (!process.env.GEMINI_API_KEY) {
-        console.log(chalk.yellow('⚠️  GEMINI_API_KEY not set. Gemini judge will fail.\n'));
+    if (!process.env.MISTRAL_API_KEY) {
+        console.log(chalk.yellow('⚠️  MISTRAL_API_KEY not set. Mistral judge will fail.\n'));
     }
+
+    const { skipCache } = await inquirer.prompt([
+        {
+            type: 'confirm',
+            name: 'skipCache',
+            message: 'Skip cache and re-run all judgments?',
+            default: false
+        }
+    ]);
 
     const { confirm } = await inquirer.prompt([
         {
             type: 'confirm',
             name: 'confirm',
-            message: 'Start judging? This may take a while...',
+            message: skipCache
+                ? 'This will re-run ALL judgments. Continue?'
+                : 'Start judging? (cached results will be skipped)',
             default: true
         }
     ]);
 
     if (confirm) {
-        await runJudges(benchmarkId);
+        await runJudges(benchmarkId, skipCache);
     }
 }
 
@@ -232,7 +243,7 @@ async function handleStatus() {
     if (benchmark.models.length > 0) {
         console.log('\n' + '─'.repeat(50));
         for (const model of benchmark.models) {
-            const runsJudged = model.runs.filter(r => r.judges?.mimo && r.judges?.gemini).length;
+            const runsJudged = model.runs.filter(r => r.judges?.mimo && r.judges?.mistral).length;
             const status = runsJudged === model.runs.length ? chalk.green('✓') : chalk.yellow('⏳');
             console.log(
                 status,

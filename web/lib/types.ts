@@ -46,9 +46,9 @@ export interface BenchmarkResult {
 }
 
 export const SCORE_WEIGHTS = {
-    length: 0.50,
-    quality: 0.20,
-    formatting: 0.15,
+    length: 0.60,
+    quality: 0.15,
+    formatting: 0.10,
     latex: 0.05,
     listPenalty: 0.10
 } as const;

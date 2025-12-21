@@ -12,19 +12,19 @@ export const INDIVIDUAL_JUDGE_PROMPT = `Jesteś ekspertem oceniającym jakość 
 
 KRYTERIA OCENY (w skali 0-100):
 
-1. DŁUGOŚĆ (50% wagi końcowej) - NAJWAŻNIEJSZE KRYTERIUM
+1. DŁUGOŚĆ (60% wagi końcowej) - NAJWAŻNIEJSZE KRYTERIUM
    - Liczba tokenów/słów w notatce
    - Im dłuższa i bardziej rozbudowana notatka, tym lepiej
    - 100 punktów = bardzo obszerna notatka (25000+ tokenów)
    - 50 punktów = średnia długość (~12000 tokenów)
    - 0 punktów = bardzo krótka notatka (<3000 tokenów)
 
-2. JAKOŚĆ OPISU (20% wagi)
+2. JAKOŚĆ OPISU (15% wagi)
    - Czy każdy slajd/temat jest szczegółowo opisany?
    - Czy można zrozumieć materiał BEZ wcześniejszej wiedzy?
    - Czy są dodatkowe wyjaśnienia i kontekst?
 
-3. FORMATOWANIE MARKDOWN (15% wagi)
+3. FORMATOWANIE MARKDOWN (10% wagi)
    - Poprawne użycie nagłówków (##, ###)
    - Czytelna struktura dokumentu
    - Odpowiednie wyróżnienia (bold, italic)
@@ -61,9 +61,9 @@ Odpowiedz WYŁĄCZNIE w formacie JSON:
 export const PAIRWISE_JUDGE_PROMPT = `Jesteś ekspertem porównującym jakość notatek z wykładów akademickich. Porównaj dwie notatki i wybierz LEPSZĄ.
 
 KRYTERIA (wagi):
-- DŁUGOŚĆ: 50% (najważniejsze - im dłuższa i bardziej szczegółowa, tym lepiej)
-- JAKOŚĆ OPISU: 20%
-- FORMATOWANIE: 15%
+- DŁUGOŚĆ: 60% (najważniejsze - im dłuższa i bardziej szczegółowa, tym lepiej)
+- JAKOŚĆ OPISU: 15%
+- FORMATOWANIE: 10%
 - LATEX: 5% (tylko jeśli temat wymaga równań)
 - BRAK NADMIERNYCH LIST: 10%
 

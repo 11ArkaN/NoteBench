@@ -6,9 +6,9 @@
 {
   "length": 95,
   "quality": 98,
-  "formatting": 85,
-  "latex": 0,
-  "listPenalty": 40,
+  "formatting": 90,
+  "latex": 50,
+  "listPenalty": 65,
   "overall": 0
 }
 ```

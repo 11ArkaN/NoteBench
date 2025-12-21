@@ -21,7 +21,7 @@ export interface RunResult {
     output: string;
     judges?: {
         mimo?: JudgeResult;
-        gemini?: JudgeResult;
+        mistral?: JudgeResult;
     };
     averageScores?: Scores;
 }
@@ -40,9 +40,9 @@ export interface PairwiseComparison {
     modelA: string;
     modelB: string;
     mimoWinner: string;
-    geminiWinner: string;
+    mistralWinner: string;
     mimoReasoning?: string;
-    geminiReasoning?: string;
+    mistralReasoning?: string;
 }
 
 export interface BenchmarkResult {
@@ -55,7 +55,7 @@ export interface BenchmarkResult {
     pairwiseComparisons?: PairwiseComparison[];
 }
 
-export type JudgeType = 'mimo' | 'gemini';
+export type JudgeType = 'mimo' | 'mistral';
 
 export interface JudgeConfig {
     type: JudgeType;
@@ -65,13 +65,13 @@ export interface JudgeConfig {
 
 export const JUDGE_CONFIGS: JudgeConfig[] = [
     { type: 'mimo', name: 'Xiaomi MiMo-V2-Flash', apiKeyEnv: 'OPENROUTER_API_KEY' },
-    { type: 'gemini', name: 'Gemini 2.5 Flash', apiKeyEnv: 'GEMINI_API_KEY' }
+    { type: 'mistral', name: 'Mistral Small', apiKeyEnv: 'MISTRAL_API_KEY' }
 ];
 
 export const SCORE_WEIGHTS = {
-    length: 0.50,
-    quality: 0.20,
-    formatting: 0.15,
+    length: 0.60,
+    quality: 0.15,
+    formatting: 0.10,
     latex: 0.05,
     listPenalty: 0.10
 } as const;

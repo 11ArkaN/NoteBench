@@ -111,7 +111,7 @@ export async function saveJudgeResult(
     benchmarkId: string,
     modelName: string,
     runNumber: number,
-    judgeType: 'mimo' | 'gemini',
+    judgeType: 'mimo' | 'mistral',
     result: { scores: any; reasoning: string; rawResponse: string }
 ): Promise<void> {
     const benchmark = await loadBenchmark(benchmarkId);
@@ -136,7 +136,7 @@ export async function saveJudgeResult(
 
     await fs.writeFile(
         path.join(runDir, `judge_${judgeType}.md`),
-        `# Ocena: ${judgeType === 'mimo' ? 'Xiaomi MiMo-V2-Flash' : 'Gemini 2.5 Flash'}\n\n## Wyniki\n\n\`\`\`json\n${JSON.stringify(result.scores, null, 2)}\n\`\`\`\n\n## Uzasadnienie\n\n${result.reasoning}`
+        `# Ocena: ${judgeType === 'mimo' ? 'Xiaomi MiMo-V2-Flash' : 'Mistral Small'}\n\n## Wyniki\n\n\`\`\`json\n${JSON.stringify(result.scores, null, 2)}\n\`\`\`\n\n## Uzasadnienie\n\n${result.reasoning}`
     );
 
     await saveBenchmark(benchmark);

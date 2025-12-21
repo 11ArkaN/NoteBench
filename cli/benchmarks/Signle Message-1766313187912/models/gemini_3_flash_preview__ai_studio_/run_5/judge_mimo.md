@@ -4,11 +4,11 @@
 
 ```json
 {
-  "length": 25,
-  "quality": 90,
-  "formatting": 95,
-  "latex": 0,
-  "listPenalty": 0,
+  "length": 85,
+  "quality": 95,
+  "formatting": 90,
+  "latex": 50,
+  "listPenalty": 40,
   "overall": 0
 }
 ```

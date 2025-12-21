@@ -48,8 +48,8 @@ export default function Methodology() {
                                 <td className="p-4 font-bold text-neon-orange uppercase tracking-wide">Length</td>
                                 <td className="p-4 font-mono font-bold text-foreground">{(SCORE_WEIGHTS.length * 100).toFixed(0)}%</td>
                                 <td className="p-4 text-muted-foreground">
-                                    The most important metric. Longer, more comprehensive notes score higher.
-                                    Target: 25,000+ tokens.
+                                    <strong>Token-based scoring.</strong> Score = (tokens / 25,000) × 100, capped at 100.
+                                    Models reaching 25k tokens get full points.
                                 </td>
                             </tr>
                             <tr className="hover:bg-card/30 transition-colors">
@@ -57,7 +57,7 @@ export default function Methodology() {
                                 <td className="p-4 font-mono font-bold text-foreground">{(SCORE_WEIGHTS.quality * 100).toFixed(0)}%</td>
                                 <td className="p-4 text-muted-foreground">
                                     How well each topic is explained. Notes should be understandable
-                                    without prior knowledge.
+                                    without prior knowledge. Rated by AI judges (0-100).
                                 </td>
                             </tr>
                             <tr className="hover:bg-card/30 transition-colors">
@@ -65,24 +65,29 @@ export default function Methodology() {
                                 <td className="p-4 font-mono font-bold text-foreground">{(SCORE_WEIGHTS.formatting * 100).toFixed(0)}%</td>
                                 <td className="p-4 text-muted-foreground">
                                     Proper use of headers, structure, bold/italic text for readability.
+                                    Rated by AI judges (0-100).
                                 </td>
                             </tr>
                             <tr className="hover:bg-card/30 transition-colors">
                                 <td className="p-4 font-bold text-foreground uppercase tracking-wide">LaTeX</td>
                                 <td className="p-4 font-mono font-bold text-foreground">{(SCORE_WEIGHTS.latex * 100).toFixed(0)}%</td>
                                 <td className="p-4 text-muted-foreground">
-                                    Correct LaTeX syntax for mathematical formulas and equations.
+                                    Correct LaTeX syntax for mathematical formulas. Neutral (50) if topic doesn't require math.
                                 </td>
                             </tr>
                             <tr className="hover:bg-card/30 transition-colors">
                                 <td className="p-4 font-bold text-foreground uppercase tracking-wide">List Penalty</td>
                                 <td className="p-4 font-mono font-bold text-foreground">{(SCORE_WEIGHTS.listPenalty * 100).toFixed(0)}%</td>
                                 <td className="p-4 text-muted-foreground">
-                                    Higher score = fewer unnecessary bullet lists. Prose preferred.
+                                    Higher score = fewer unnecessary bullet lists. Continuous prose preferred.
                                 </td>
                             </tr>
                         </tbody>
                     </table>
+                </div>
+                <div className="mt-4 p-4 bg-orange-500/10 border border-orange-500/20 text-orange-500 text-sm">
+                    <strong>Note:</strong> Length score is calculated directly from token count, not from judge ratings.
+                    This ensures objective measurement based on actual output size.
                 </div>
             </section>
 
@@ -90,71 +95,51 @@ export default function Methodology() {
             <section className="glass-panel p-8 border border-border space-y-6">
                 <h2 className="text-2xl font-bold uppercase tracking-tight">Judge Models</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                    Each output is evaluated by two independent AI judges to reduce bias:
+                    Each output is evaluated by two independent AI judges to reduce bias.
+                    Scores from both judges are averaged across all 5 runs to produce the final score.
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-card/50 p-6 border border-border hover:border-primary transition-colors group">
-                        <h3 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors">Xiaomi MiMo-V2-Flash</h3>
-                        <p className="text-xs uppercase tracking-wider text-muted-foreground">OpenRouter — Free Tier</p>
-                    </div>
-                    <div className="bg-card/50 p-6 border border-border hover:border-secondary transition-colors group">
-                        <h3 className="font-bold text-lg mb-2 group-hover:text-secondary transition-colors">Gemini 2.5 Flash</h3>
-                        <p className="text-xs uppercase tracking-wider text-muted-foreground">Google AI Studio — Free Tier</p>
-                    </div>
-                </div>
-                <div className="mt-4 p-4 bg-primary/10 border border-primary/20 text-primary text-sm font-bold uppercase tracking-wider text-center">
-                    Final Score = Average of both judges across all 5 runs
-                </div>
             </section>
 
-            {/* Comparative Analysis */}
+            {/* Token Counting */}
             <section className="glass-panel p-8 border border-border space-y-4">
-                <h2 className="text-2xl font-bold uppercase tracking-tight">Comparative Analysis</h2>
-                <p className="text-muted-foreground leading-relaxed">
-                    After individual scoring, the best run from each model is sent to both judges
-                    together in a single prompt for <strong className="text-foreground">side-by-side comparison</strong>.
-                    With a 1M token context window and max ~25k tokens per output,
-                    multiple full outputs can be compared directly.
-                </p>
-            </section>
-
-            {/* Generation Prompt */}
-            <section className="glass-panel p-8 border border-border space-y-6">
-                <h2 className="text-2xl font-bold uppercase tracking-tight">Generation Prompt</h2>
-                <p className="text-muted-foreground">
-                    The following prompt is used to generate notes from all tested models:
-                </p>
-                <div className="bg-black/50 p-6 border-l-4 border-neon-orange font-mono text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap">
-                    {`Na podstawie transkrypcji stwórz bardzo dokładną notatkę. Musi być jak najbardziej rozbudowana. Musi być zrobiona tak, żeby dało się to zrozumieć BEZ ŻADNEJ WCZEŚNIEJSZEJ WIEDZY z danego tematu. W razie potrzeby rozbuduj notatkę o inne informacje, które znasz tak aby było wszystko do zrozumienia. TRANSKRYPCJA JEST NAJWAŻNIEJSZA ONA DYKTUJE CO BYŁO NA ZAJĘCIACH - SŁUCHAJ SIĘ JEJ PONAD WSZYSTKO - SLAJDY SĄ TYLKO DO ZOBRAZOWANIA
-
-Powiaz to rowniez z tymi zdjeciami
-Zdjęcia są ponazywane zgodnie z ich kolejnościa pojawienia sie na wykladzie, zaznacz gdzie w notatce nalezy je wstawic, stosująć ich inazwy 
-
-Notatka powinna mieć długość przynajmniej 40000 (55 stron A4) tokenów
-
-Nie twórz spisów treści`}
+                <h2 className="text-2xl font-bold uppercase tracking-tight">Token Counting</h2>
+                <div className="space-y-4 text-muted-foreground leading-relaxed">
+                    <p>
+                        Token counts are measured using the <strong className="text-foreground">GPT Tokenizer</strong> (cl100k_base),
+                        the same tokenizer used by OpenAI's GPT-3.5 and GPT-4 models.
+                    </p>
+                    <p>
+                        This provides a standardized measurement that closely matches what most LLM providers report.
+                        The tokenizer is implemented via the <code className="bg-card px-2 py-1 border border-border font-mono text-xs">gpt-tokenizer</code> npm package.
+                    </p>
+                    <div className="p-4 bg-card/50 border border-border">
+                        <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Example</div>
+                        <div className="font-mono text-sm">
+                            <span className="text-muted-foreground">"Hello world"</span>
+                            <span className="text-primary mx-2">→</span>
+                            <span className="text-foreground">~2-3 tokens</span>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            {/* Process */}
-            <section className="glass-panel p-8 border border-border space-y-6">
-                <h2 className="text-2xl font-bold uppercase tracking-tight">Benchmark Process</h2>
-                <div className="space-y-3">
-                    {[
-                        'Create a new benchmark session',
-                        'For each model, submit 5 outputs from the same prompt',
-                        'Run judges — each output scored by MiMo and Gemini',
-                        'Scores averaged across judges and runs',
-                        'Comparative analysis ranks models',
-                        'Export results as JSON for website'
-                    ].map((step, i) => (
-                        <div key={i} className="flex items-center gap-4 p-3 hover:bg-card/50 transition-colors border border-transparent hover:border-border">
-                            <span className="flex items-center justify-center w-8 h-8 bg-secondary text-secondary-foreground font-bold text-sm">
-                                {i + 1}
-                            </span>
-                            <span className="text-sm font-medium text-foreground uppercase tracking-wide">{step}</span>
-                        </div>
-                    ))}
+            {/* Pairwise Comparisons */}
+            <section className="glass-panel p-8 border border-border space-y-4">
+                <h2 className="text-2xl font-bold uppercase tracking-tight">Pairwise Comparisons</h2>
+                <p className="text-muted-foreground leading-relaxed">
+                    After individual scoring, models are compared <strong className="text-foreground">head-to-head</strong> in
+                    pairwise matchups. Both judges evaluate each pair and select a winner.
+                    Results are cached to avoid re-running expensive comparisons.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div className="p-4 border border-border bg-card/30">
+                        <span className="text-xs uppercase tracking-wider text-muted-foreground">Individual Scoring</span>
+                        <p className="text-sm mt-1">Each run scored by both judges (0-100 per criterion)</p>
+                    </div>
+                    <div className="p-4 border border-border bg-card/30">
+                        <span className="text-xs uppercase tracking-wider text-muted-foreground">Pairwise Ranking</span>
+                        <p className="text-sm mt-1">Every model pair compared, wins tallied for final ranking</p>
+                    </div>
                 </div>
             </section>
         </div>

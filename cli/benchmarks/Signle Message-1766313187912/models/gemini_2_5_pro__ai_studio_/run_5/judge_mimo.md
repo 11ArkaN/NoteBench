@@ -7,8 +7,8 @@
   "length": 95,
   "quality": 98,
   "formatting": 90,
-  "latex": 0,
-  "listPenalty": 20,
+  "latex": 50,
+  "listPenalty": 40,
   "overall": 0
 }
 ```
