@@ -40,12 +40,39 @@ async function withRetry<T>(
     return null;
 }
 
-export async function runJudges(benchmarkId: string, skipCache: boolean = false): Promise<void> {
+export async function runJudges(benchmarkId: string, skipCache: boolean = false, targetModel?: string): Promise<void> {
     const benchmark = await loadBenchmark(benchmarkId);
 
     console.log(chalk.cyan('\n📊 Running judges on benchmark:'), chalk.bold(benchmark.benchmarkName));
 
-    if (skipCache) {
+    if (targetModel) {
+        console.log(chalk.yellow(`\n🔄 Re-running judgments for model: ${targetModel}`));
+
+        const model = benchmark.models.find(m => m.modelName === targetModel);
+        if (model) {
+            // Clear individual judgments for this model
+            for (const run of model.runs) {
+                run.judges = {};
+                run.averageScores = undefined;
+            }
+            model.finalScores = undefined;
+            model.comparativeRanking = undefined;
+
+            // Clear pairwise comparisons involving this model
+            if (benchmark.pairwiseComparisons) {
+                const initialCount = benchmark.pairwiseComparisons.length;
+                benchmark.pairwiseComparisons = benchmark.pairwiseComparisons.filter(
+                    c => c.modelA !== targetModel && c.modelB !== targetModel
+                );
+                const removedCount = initialCount - benchmark.pairwiseComparisons.length;
+                console.log(chalk.gray(`   Cleared ${removedCount} pairwise comparisons involving ${targetModel}`));
+            }
+        }
+
+        benchmark.comparativeAnalysis = undefined; // Force re-analysis
+        await saveBenchmark(benchmark);
+
+    } else if (skipCache) {
         console.log(chalk.yellow('🔄 Cache disabled - re-running all judgments'));
         // Clear existing judgments
         for (const model of benchmark.models) {
