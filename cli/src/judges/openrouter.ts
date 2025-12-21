@@ -2,21 +2,71 @@ import OpenAI from 'openai';
 import { buildIndividualPrompt, buildPairwisePrompt } from '../prompts.js';
 import type { Scores, JudgeResult } from '../types.js';
 
-const client = new OpenAI({
-    baseURL: 'https://openrouter.ai/api/v1',
-    apiKey: process.env.OPENROUTER_API_KEY || ''
-});
+// Get all available API keys
+function getApiKeys(): string[] {
+    const keys: string[] = [];
+    if (process.env.OPENROUTER_API_KEY) keys.push(process.env.OPENROUTER_API_KEY);
+    if (process.env.OPENROUTER_API_KEY_2) keys.push(process.env.OPENROUTER_API_KEY_2);
+    if (process.env.OPENROUTER_API_KEY_3) keys.push(process.env.OPENROUTER_API_KEY_3);
+    return keys;
+}
+
+let currentKeyIndex = 0;
+const apiKeys = getApiKeys();
+
+function getClient(): OpenAI {
+    const key = apiKeys[currentKeyIndex] || '';
+    return new OpenAI({
+        baseURL: 'https://openrouter.ai/api/v1',
+        apiKey: key
+    });
+}
+
+function rotateKey(): boolean {
+    if (apiKeys.length <= 1) return false;
+    currentKeyIndex = (currentKeyIndex + 1) % apiKeys.length;
+    console.log(`🔄 Rotating to backup API key ${currentKeyIndex + 1}/${apiKeys.length}`);
+    return true;
+}
+
+async function callWithKeyRotation<T>(fn: (client: OpenAI) => Promise<T>): Promise<T> {
+    let lastError: any;
+    const triedKeys = new Set<number>();
+
+    while (triedKeys.size < apiKeys.length) {
+        try {
+            return await fn(getClient());
+        } catch (error: any) {
+            lastError = error;
+            const isRateLimit = error.status === 429 ||
+                error.message?.includes('429') ||
+                error.message?.includes('rate') ||
+                error.message?.includes('quota');
+
+            if (isRateLimit) {
+                triedKeys.add(currentKeyIndex);
+                if (rotateKey() && !triedKeys.has(currentKeyIndex)) {
+                    continue; // Try with new key
+                }
+            }
+            throw error; // Non-rate-limit error or all keys exhausted
+        }
+    }
+    throw lastError;
+}
 
 export async function judgeMiMo(noteContent: string): Promise<JudgeResult> {
     const prompt = buildIndividualPrompt(noteContent);
 
-    const response = await client.chat.completions.create({
-        model: 'xiaomi/mimo-v2-flash:free',
-        messages: [
-            { role: 'user', content: prompt }
-        ],
-        temperature: 0.3
-    });
+    const response = await callWithKeyRotation(client =>
+        client.chat.completions.create({
+            model: 'xiaomi/mimo-v2-flash:free',
+            messages: [
+                { role: 'user', content: prompt }
+            ],
+            temperature: 0.3
+        })
+    );
 
     const rawResponse = response.choices[0]?.message?.content || '';
 
@@ -55,13 +105,15 @@ export async function pairwiseMiMo(
 ): Promise<PairwiseResult> {
     const prompt = buildPairwisePrompt(modelA, contentA, modelB, contentB);
 
-    const response = await client.chat.completions.create({
-        model: 'xiaomi/mimo-v2-flash:free',
-        messages: [
-            { role: 'user', content: prompt }
-        ],
-        temperature: 0.3
-    });
+    const response = await callWithKeyRotation(client =>
+        client.chat.completions.create({
+            model: 'xiaomi/mimo-v2-flash:free',
+            messages: [
+                { role: 'user', content: prompt }
+            ],
+            temperature: 0.3
+        })
+    );
 
     const rawResponse = response.choices[0]?.message?.content || '';
 
@@ -76,7 +128,6 @@ export async function pairwiseMiMo(
             reasoning: parsed.reasoning || ''
         };
     } catch {
-        // Default to A if parse fails
         return {
             winner: 'A',
             confidence: 1,

@@ -1,0 +1,28 @@
+{
+    "name": "notebench",
+    "version": "1.0.0",
+    "description": "AI Model Benchmarking for Lecture Note Generation",
+    "private": true,
+    "workspaces": [
+        "cli",
+        "web"
+    ],
+    "scripts": {
+        "dev": "npm run dev --workspace=web",
+        "dev:cli": "npm run dev --workspace=cli",
+        "dev:web": "npm run dev --workspace=web",
+        "dev:all": "concurrently \"npm run dev:cli\" \"npm run dev:web\"",
+        "build": "npm run build --workspaces",
+        "build:cli": "npm run build --workspace=cli",
+        "build:web": "npm run build --workspace=web",
+        "clean": "npm run clean --workspaces --if-present",
+        "install:all": "npm install"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    },
+    "engines": {
+        "node": ">=18.0.0",
+        "npm": ">=9.0.0"
+    }
+}

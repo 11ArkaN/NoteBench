@@ -1,8 +1,10 @@
 import fs from 'fs/promises';
 import path from 'path';
 import type { BenchmarkResult } from '@/lib/types';
+import { recalculateWithTokenMultiplier } from '@/lib/score-utils';
 import { Leaderboard } from '@/components/Leaderboard';
 import { TokenCountChart, OverallScoreChart, RadarComparisonChart } from '@/components/Charts';
+import { ComparativeAnalysis } from '@/components/ComparativeAnalysis';
 
 async function getBenchmarkData(): Promise<BenchmarkResult | null> {
   try {
@@ -14,7 +16,12 @@ async function getBenchmarkData(): Promise<BenchmarkResult | null> {
 
     const latestFile = jsonFiles.sort().reverse()[0];
     const content = await fs.readFile(path.join(dataDir, latestFile), 'utf-8');
-    return JSON.parse(content);
+    const data = JSON.parse(content) as BenchmarkResult;
+
+    // Recalculate scores with token-based multiplier
+    data.models = recalculateWithTokenMultiplier(data.models);
+
+    return data;
   } catch {
     return null;
   }
@@ -35,7 +42,6 @@ export default async function Home() {
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl border-l-2 border-border pl-6 py-2">
           Comprehensive analysis of AI models generating detailed lecture notes in Polish.
-          Strict square aesthetic. Dark mode only.
         </p>
       </header>
 
@@ -54,12 +60,20 @@ export default async function Home() {
               borderColor="border-secondary"
               textColor="text-secondary-foreground"
             />
-            <MetricCard
-              value={Math.max(...benchmark.models.map(m => m.averageTokenCount || 0)).toLocaleString()}
-              label="Best Token Count"
-              borderColor="border-green-500"
-              textColor="text-green-500"
-            />
+            {(() => {
+              const bestModel = benchmark.models.reduce((best, m) =>
+                (m.averageTokenCount || 0) > (best.averageTokenCount || 0) ? m : best
+              );
+              return (
+                <MetricCard
+                  value={Math.round(bestModel.averageTokenCount || 0).toLocaleString('en-US')}
+                  label="Best Token Count"
+                  subtitle={bestModel.modelName.replace(' (Ai Studio)', '').replace(' (Gemini App)', '').replace(' Thinking', '')}
+                  borderColor="border-green-500"
+                  textColor="text-green-500"
+                />
+              );
+            })()}
             <MetricCard
               value={Math.max(...benchmark.models.map(m => m.finalScores?.overall || 0)).toFixed(1)}
               label="Top Score"
@@ -76,33 +90,43 @@ export default async function Home() {
             </div>
           </section>
 
+          {/* Overall Scores Chart - Full Width, Before Table */}
+          <section className="space-y-6">
+            <SectionHeader title="Overall Scores" badge="Weighted Average" />
+            <div className="glass-panel p-6 border border-border">
+              <OverallScoreChart models={benchmark.models} />
+            </div>
+          </section>
+
           {/* Leaderboard */}
           <section className="space-y-6">
             <SectionHeader title="Rankings" />
             <Leaderboard models={benchmark.models} />
           </section>
 
-          {/* Charts Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Multi-Criteria Radar - Full Width */}
+          <section className="space-y-6">
+            <SectionHeader title="Multi-Criteria Analysis" />
+            <div className="glass-panel p-6 border border-border">
+              <RadarComparisonChart models={benchmark.models} />
+            </div>
+          </section>
+
+          {/* Comparative Analysis from Judges */}
+          {benchmark.comparativeAnalysis && (
             <section className="space-y-6">
-              <SectionHeader title="Overall Scores" />
-              <div className="glass-panel p-6 border border-border">
-                <OverallScoreChart models={benchmark.models} />
+              <SectionHeader title="Pairwise Comparison Results" badge="Head-to-Head" />
+              <div className="glass-panel p-8 border border-border">
+                <ComparativeAnalysis analysis={benchmark.comparativeAnalysis} />
               </div>
             </section>
-            <section className="space-y-6">
-              <SectionHeader title="Multi-Criteria Analysis" />
-              <div className="glass-panel p-6 border border-border">
-                <RadarComparisonChart models={benchmark.models} />
-              </div>
-            </section>
-          </div>
+          )}
 
           {/* Footer info */}
           <footer className="border-t border-border pt-8 mt-16 flex flex-col md:flex-row gap-6 text-sm text-muted-foreground font-mono uppercase tracking-wider">
             <span>Benchmark: <span className="text-foreground">{benchmark.benchmarkName}</span></span>
             <span>Date: <span className="text-foreground">{new Date(benchmark.createdAt).toLocaleDateString()}</span></span>
-            <span>Judges: <span className="text-foreground">MiMo + Gemini (averaged)</span></span>
+            <span>Judges: <span className="text-foreground">MiMo + Mistral (averaged)</span></span>
           </footer>
         </>
       ) : (
@@ -120,15 +144,20 @@ export default async function Home() {
   );
 }
 
-function MetricCard({ value, label, borderColor = "border-border", textColor = "text-foreground" }: { value: string | number, label: string, borderColor?: string, textColor?: string }) {
+function MetricCard({ value, label, subtitle, borderColor = "border-border", textColor = "text-foreground" }: { value: string | number, label: string, subtitle?: string, borderColor?: string, textColor?: string }) {
   return (
-    <div className={`glass-panel p-6 border-l-4 ${borderColor} flex flex-col gap-2 hover:bg-card/50 transition-colors`}>
+    <div className={`glass-panel p-6 border-l-4 ${borderColor} flex flex-col gap-1 hover:bg-card/50 transition-colors`}>
       <span className={`text-4xl font-extrabold tracking-tighter ${textColor}`}>
         {value}
       </span>
       <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
         {label}
       </span>
+      {subtitle && (
+        <span className="text-[10px] font-medium text-foreground/70 mt-1">
+          {subtitle}
+        </span>
+      )}
     </div>
   );
 }
