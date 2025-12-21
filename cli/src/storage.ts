@@ -1,6 +1,6 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
-import type { BenchmarkResult, ModelResult, RunResult } from './types.js';
+import type { BenchmarkResult, ModelResult, RunResult, PairwiseComparison } from './types.js';
 import { GENERATION_PROMPT } from './prompts.js';
 
 const BENCHMARKS_DIR = path.join(process.cwd(), 'benchmarks');
@@ -172,4 +172,58 @@ export async function getModelOutputs(benchmarkId: string): Promise<Map<string, 
     }
 
     return outputs;
+}
+
+export async function savePairwiseResult(
+    benchmarkId: string,
+    comparison: PairwiseComparison
+): Promise<void> {
+    const benchmark = await loadBenchmark(benchmarkId);
+
+    // Initialize pairwiseComparisons array if not exists
+    if (!benchmark.pairwiseComparisons) {
+        benchmark.pairwiseComparisons = [];
+    }
+
+    // Check if this comparison already exists (avoid duplicates)
+    const existingIndex = benchmark.pairwiseComparisons.findIndex(
+        c => (c.modelA === comparison.modelA && c.modelB === comparison.modelB) ||
+            (c.modelA === comparison.modelB && c.modelB === comparison.modelA)
+    );
+
+    if (existingIndex >= 0) {
+        // Update existing comparison
+        benchmark.pairwiseComparisons[existingIndex] = comparison;
+    } else {
+        // Add new comparison
+        benchmark.pairwiseComparisons.push(comparison);
+    }
+
+    // Save to markdown file for debugging
+    const pairwiseDir = path.join(BENCHMARKS_DIR, benchmarkId, 'pairwise');
+    await fs.mkdir(pairwiseDir, { recursive: true });
+
+    const filename = `${sanitizeName(comparison.modelA)}_vs_${sanitizeName(comparison.modelB)}.md`;
+    await fs.writeFile(
+        path.join(pairwiseDir, filename),
+        `# Pairwise Comparison: ${comparison.modelA} vs ${comparison.modelB}
+
+## Results
+
+| Judge | Winner |
+|-------|--------|
+| MiMo | ${comparison.mimoWinner} |
+| Mistral | ${comparison.mistralWinner} |
+
+## MiMo Reasoning
+
+${comparison.mimoReasoning || 'N/A'}
+
+## Mistral Reasoning
+
+${comparison.mistralReasoning || 'N/A'}
+`
+    );
+
+    await saveBenchmark(benchmark);
 }

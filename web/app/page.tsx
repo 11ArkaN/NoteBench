@@ -42,45 +42,12 @@ export default async function Home() {
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl border-l-2 border-border pl-6 py-2">
           Comprehensive analysis of AI models generating detailed lecture notes in Polish.
+          This benchmark specifically tests <strong className="text-foreground">model laziness</strong> - the tendency to generate shorter outputs than explicitly requested.
         </p>
       </header>
 
       {benchmark ? (
         <>
-          {/* Metrics */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <MetricCard
-              value={benchmark.models.length}
-              label="Models Evaluated"
-              borderColor="border-primary"
-            />
-            <MetricCard
-              value={benchmark.models.reduce((sum, m) => sum + m.runs.length, 0)}
-              label="Total Runs"
-              borderColor="border-secondary"
-              textColor="text-secondary-foreground"
-            />
-            {(() => {
-              const bestModel = benchmark.models.reduce((best, m) =>
-                (m.averageTokenCount || 0) > (best.averageTokenCount || 0) ? m : best
-              );
-              return (
-                <MetricCard
-                  value={Math.round(bestModel.averageTokenCount || 0).toLocaleString('en-US')}
-                  label="Best Token Count"
-                  subtitle={bestModel.modelName.replace(' (Ai Studio)', '').replace(' (Gemini App)', '').replace(' Thinking', '')}
-                  borderColor="border-green-500"
-                  textColor="text-green-500"
-                />
-              );
-            })()}
-            <MetricCard
-              value={Math.max(...benchmark.models.map(m => m.finalScores?.overall || 0)).toFixed(1)}
-              label="Top Score"
-              borderColor="border-blue-500"
-              textColor="text-blue-500"
-            />
-          </div>
 
           {/* Token Count Chart */}
           <section className="space-y-6">

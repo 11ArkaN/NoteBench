@@ -14,8 +14,34 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NoteBench — AI Lecture Notes Benchmark",
-  description: "Benchmarking AI models on generating comprehensive lecture notes",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
+  title: {
+    default: "NoteBench - AI Lecture Notes Benchmark",
+    template: "%s | NoteBench",
+  },
+  description: "Benchmarking AI models on generating comprehensive lecture notes in Polish. Compare Gemini, GPT-4, and Claude on real-world academic tasks.",
+  keywords: ["AI", "Benchmark", "LLM", "Lecture Notes", "Polish", "Education", "NoteBench", "Gemini", "GPT-4", "Claude"],
+  authors: [{ name: "NoteBench Team" }],
+  creator: "NoteBench",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    title: "NoteBench - AI Lecture Notes Benchmark",
+    description: "Benchmarking AI models on generating comprehensive lecture notes in Polish.",
+    siteName: "NoteBench",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NoteBench - AI Lecture Notes Benchmark",
+    description: "Benchmarking AI models on generating comprehensive lecture notes.",
+    creator: "@notebench",
+  },
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
