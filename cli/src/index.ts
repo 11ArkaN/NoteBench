@@ -169,29 +169,48 @@ async function handleJudge() {
         console.log(chalk.yellow('⚠️  MISTRAL_API_KEY not set. Mistral judge will fail.\n'));
     }
 
-    const { skipCache } = await inquirer.prompt([
+    // Judge options
+    const { judgeMode } = await inquirer.prompt([
         {
-            type: 'confirm',
-            name: 'skipCache',
-            message: 'Skip cache and re-run all judgments?',
-            default: false
+            type: 'list',
+            name: 'judgeMode',
+            message: 'Select judging mode:',
+            choices: [
+                { name: 'Judge pending only (default)', value: 'pending' },
+                { name: 'Rerun specific model', value: 'model' },
+                { name: 'Rerun EVERYTHING (clear full cache)', value: 'all' }
+            ]
         }
     ]);
 
-    const { confirm } = await inquirer.prompt([
-        {
-            type: 'confirm',
-            name: 'confirm',
-            message: skipCache
-                ? 'This will re-run ALL judgments. Continue?'
-                : 'Start judging? (cached results will be skipped)',
-            default: true
-        }
-    ]);
+    let skipCache = false;
+    let targetModel: string | undefined;
 
-    if (confirm) {
-        await runJudges(benchmarkId, skipCache);
+    if (judgeMode === 'all') {
+        const { confirm } = await inquirer.prompt([
+            {
+                type: 'confirm',
+                name: 'confirm',
+                message: 'This will re-run ALL judgments for ALL models. Continue?',
+                default: false
+            }
+        ]);
+        if (!confirm) return;
+        skipCache = true;
+    } else if (judgeMode === 'model') {
+        const benchmark = await loadBenchmark(benchmarkId);
+        const { model } = await inquirer.prompt([
+            {
+                type: 'list',
+                name: 'model',
+                message: 'Select model to re-run:',
+                choices: benchmark.models.map(m => m.modelName)
+            }
+        ]);
+        targetModel = model;
     }
+
+    await runJudges(benchmarkId, skipCache, targetModel);
 }
 
 async function handleExport() {

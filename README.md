@@ -59,10 +59,3 @@ cd web
 npm run dev
 npm run build
 ```
-
-## Benefits of Monorepo Structure
-
-- ✅ Shared dependencies (smaller disk usage)
-- ✅ Single `npm install` at root
-- ✅ Coordinated versioning
-- ✅ Easier to share types between CLI and web
