@@ -86,7 +86,7 @@ export function Leaderboard({ models }: LeaderboardProps) {
                         <SortHeader label="Quality" sortKey="quality" width="100px" />
                         <SortHeader label="Format" sortKey="formatting" width="100px" />
                         <SortHeader label="LaTeX" sortKey="latex" width="100px" />
-                        <SortHeader label="Lists" sortKey="listPenalty" width="100px" />
+                        <SortHeader label="No Lists" sortKey="listPenalty" width="100px" />
                         <SortHeader label="Overall" sortKey="overall" width="100px" />
                     </tr>
                 </thead>
@@ -105,7 +105,7 @@ export function Leaderboard({ models }: LeaderboardProps) {
                                 {model.modelName}
                             </td>
                             <td className="py-4 px-4">
-                                <span className="font-bold font-mono text-neon-orange">
+                                <span className="font-bold font-mono text-foreground">
                                     {Math.round(model.averageTokenCount || 0).toLocaleString('en-US')}
                                 </span>
                             </td>
@@ -120,10 +120,7 @@ export function Leaderboard({ models }: LeaderboardProps) {
                             </td>
                             <td className="py-4 px-4"><ScoreCell value={model.finalScores?.listPenalty || 0} /></td>
                             <td className="py-4 px-4">
-                                <span className={`
-                                    font-bold text-lg
-                                    ${(model.finalScores?.overall || 0) >= 70 ? 'text-neon-green' : 'text-foreground'}
-                                `}>
+                                <span className={`font-bold text-lg ${index === 0 && sortBy === 'overall' ? 'text-neon-green' : 'text-foreground'}`}>
                                     {(model.finalScores?.overall || 0).toFixed(1)}
                                 </span>
                             </td>
@@ -136,11 +133,10 @@ export function Leaderboard({ models }: LeaderboardProps) {
 }
 
 function ScoreCell({ value }: { value: number }) {
+    // Only show red for low scores, otherwise neutral
     const getColorClass = (v: number) => {
-        if (v >= 80) return 'bg-neon-green';
-        if (v >= 60) return 'bg-neon-yellow';
-        if (v >= 40) return 'bg-neon-orange';
-        return 'bg-destructive';
+        if (v < 40) return 'bg-destructive';
+        return 'bg-muted-foreground/50';
     };
 
     return (

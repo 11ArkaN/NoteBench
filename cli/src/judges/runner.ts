@@ -3,7 +3,7 @@ import chalk from 'chalk';
 import ora from 'ora';
 import { judgeMiMo, pairwiseMiMo } from './openrouter.js';
 import { judgeMistral, pairwiseMistral } from './mistral.js';
-import { loadBenchmark, saveBenchmark, saveJudgeResult, getModelOutputs } from '../storage.js';
+import { loadBenchmark, saveBenchmark, saveJudgeResult, getModelOutputs, savePairwiseResult } from '../storage.js';
 import { SCORE_WEIGHTS, type Scores, type BenchmarkResult, type ModelResult, type PairwiseComparison } from '../types.js';
 
 const RETRY_DELAY_MS = 60000; // 1 minute wait on rate limit
@@ -260,6 +260,10 @@ export async function runJudges(benchmarkId: string, skipCache: boolean = false)
                 }
 
                 benchmark.pairwiseComparisons.push(comparison);
+
+                // Save immediately to disk for caching
+                await savePairwiseResult(benchmarkId, comparison);
+
                 pairProgress.update(i + 1);
             }
 

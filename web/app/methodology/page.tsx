@@ -24,7 +24,7 @@ export default function Methodology() {
                         judged by two independent AI judges, and scores are averaged.
                     </p>
                     <p>
-                        The primary focus is on <strong className="text-neon-orange">note length (token count)</strong> —
+                        The primary focus is on <strong className="text-neon-orange">note length (token count)</strong> -
                         we believe comprehensive notes that cover all lecture material in detail are more valuable
                         than brief summaries.
                     </p>

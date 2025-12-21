@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Sharp Document Outline -->
+  <path d="M80 48H320L432 160V464H80V48Z" stroke="#8b5cf6" stroke-width="32" stroke-linejoin="miter" fill="none"/>
+  <!-- Folded Corner -->
+  <path d="M320 48V160H432" stroke="#8b5cf6" stroke-width="32" stroke-linejoin="miter" fill="none"/>
+  <!-- Bar Chart (Bench) -->
+  <rect x="154" y="320" width="48" height="80" fill="#8b5cf6"/>
+  <rect x="232" y="240" width="48" height="160" fill="#8b5cf6"/>
+  <rect x="310" y="180" width="48" height="220" fill="#8b5cf6"/>
+</svg>
