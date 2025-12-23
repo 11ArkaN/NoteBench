@@ -6,13 +6,13 @@
 {
   "length": 5,
   "quality": 20,
-  "formatting": 40,
+  "formatting": 50,
   "latex": 50,
-  "listPenalty": 95,
+  "listPenalty": 50,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-[object Object]
+Scores extracted from malformed response

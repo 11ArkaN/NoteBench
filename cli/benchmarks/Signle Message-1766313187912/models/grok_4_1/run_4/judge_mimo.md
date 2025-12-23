@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 95,
-  "quality": 90,
-  "formatting": 85,
+  "length": 36,
+  "quality": 85,
+  "formatting": 75,
   "latex": 50,
-  "listPenalty": 90,
+  "listPenalty": 50,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-[object Object]
+Scores extracted from malformed response

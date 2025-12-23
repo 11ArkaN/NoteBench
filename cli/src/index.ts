@@ -163,10 +163,7 @@ async function handleJudge() {
 
     // Check API keys
     if (!process.env.OPENROUTER_API_KEY) {
-        console.log(chalk.yellow('\n⚠️  OPENROUTER_API_KEY not set. MiMo judge will fail.'));
-    }
-    if (!process.env.MISTRAL_API_KEY) {
-        console.log(chalk.yellow('⚠️  MISTRAL_API_KEY not set. Mistral judge will fail.\n'));
+        console.log(chalk.yellow('\n⚠️  OPENROUTER_API_KEY not set. Both judges (MiMo + Gemini) will fail.\n'));
     }
 
     // Judge options
@@ -262,7 +259,7 @@ async function handleStatus() {
     if (benchmark.models.length > 0) {
         console.log('\n' + '─'.repeat(50));
         for (const model of benchmark.models) {
-            const runsJudged = model.runs.filter(r => r.judges?.mimo && r.judges?.mistral).length;
+            const runsJudged = model.runs.filter(r => r.judges?.mimo && r.judges?.secondJudgeM).length;
             const status = runsJudged === model.runs.length ? chalk.green('✓') : chalk.yellow('⏳');
             console.log(
                 status,

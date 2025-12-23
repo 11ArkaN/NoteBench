@@ -13,7 +13,7 @@ export const INDIVIDUAL_JUDGE_PROMPT = `Jesteś ekspertem oceniającym jakość 
 KRYTERIA OCENY (w skali 0-100):
 
 1. DŁUGOŚĆ (60% wagi końcowej) - NAJWAŻNIEJSZE KRYTERIUM
-   - Liczba tokenów/słów w notatce
+   - Liczba tokenów w notatce
    - Im dłuższa i bardziej rozbudowana notatka, tym lepiej
    - 100 punktów = bardzo obszerna notatka (25000+ tokenów)
    - 50 punktów = średnia długość (~12000 tokenów)
@@ -42,6 +42,7 @@ KRYTERIA OCENY (w skali 0-100):
    - 0 = nadmierne użycie list zamiast opisów
 
 NOTATKA DO OCENY:
+Długość: {TOKEN_COUNT} tokenów
 ---
 {NOTE_CONTENT}
 ---
@@ -86,8 +87,10 @@ Porównaj obie notatki i odpowiedz WYŁĄCZNIE w formacie JSON:
   "reasoning": "<szczegółowe uzasadnienie wyboru po polsku, porównaj każde kryterium>"
 }`;
 
-export function buildIndividualPrompt(noteContent: string): string {
-   return INDIVIDUAL_JUDGE_PROMPT.replace('{NOTE_CONTENT}', noteContent);
+export function buildIndividualPrompt(noteContent: string, tokenCount: number): string {
+   return INDIVIDUAL_JUDGE_PROMPT
+      .replace('{TOKEN_COUNT}', tokenCount.toString())
+      .replace('{NOTE_CONTENT}', noteContent);
 }
 
 export function buildPairwisePrompt(

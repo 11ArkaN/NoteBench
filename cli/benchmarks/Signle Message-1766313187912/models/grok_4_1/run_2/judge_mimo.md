@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 100,
-  "quality": 95,
-  "formatting": 90,
+  "length": 20,
+  "quality": 30,
+  "formatting": 40,
   "latex": 50,
-  "listPenalty": 85,
+  "listPenalty": 10,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-[object Object]
+Notatka ma 2340 słów, co jest znacznie poniże proje progu 3000 słów uznawanego za 

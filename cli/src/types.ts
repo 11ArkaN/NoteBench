@@ -21,7 +21,7 @@ export interface RunResult {
     output: string;
     judges?: {
         mimo?: JudgeResult;
-        mistral?: JudgeResult;
+        secondJudgeM?: JudgeResult;
     };
     averageScores?: Scores;
 }
@@ -40,9 +40,9 @@ export interface PairwiseComparison {
     modelA: string;
     modelB: string;
     mimoWinner: string;
-    mistralWinner: string;
+    secondJudgeMWinner: string;
     mimoReasoning?: string;
-    mistralReasoning?: string;
+    secondJudgeMReasoning?: string;
 }
 
 export interface BenchmarkResult {
@@ -55,7 +55,7 @@ export interface BenchmarkResult {
     pairwiseComparisons?: PairwiseComparison[];
 }
 
-export type JudgeType = 'mimo' | 'mistral';
+export type JudgeType = 'mimo' | 'secondJudgeM';
 
 export interface JudgeConfig {
     type: JudgeType;
@@ -65,7 +65,7 @@ export interface JudgeConfig {
 
 export const JUDGE_CONFIGS: JudgeConfig[] = [
     { type: 'mimo', name: 'Xiaomi MiMo-V2-Flash', apiKeyEnv: 'OPENROUTER_API_KEY' },
-    { type: 'mistral', name: 'Mistral Small', apiKeyEnv: 'MISTRAL_API_KEY' }
+    { type: 'secondJudgeM', name: 'Nvidia Nemotron 3 Nano 30B', apiKeyEnv: 'OPENROUTER_API_KEY' }
 ];
 
 export const SCORE_WEIGHTS = {

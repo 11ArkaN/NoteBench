@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 10,
-  "quality": 35,
-  "formatting": 60,
+  "length": 50,
+  "quality": 85,
+  "formatting": 90,
   "latex": 50,
-  "listPenalty": 20,
+  "listPenalty": 70,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-[object Object]
+OD notnot not not not not not. not not not. not not not not..,   not not.,  not  . not,    .    not       ... ,   ,   ..    not.. ,   

@@ -62,8 +62,8 @@ function extractScoresFromResponse(rawResponse: string): { scores: any; reasonin
     return null;
 }
 
-export async function judgeMistral(noteContent: string): Promise<JudgeResult> {
-    const prompt = buildIndividualPrompt(noteContent);
+export async function judgeMistral(noteContent: string, tokenCount: number): Promise<JudgeResult> {
+    const prompt = buildIndividualPrompt(noteContent, tokenCount);
 
     const response = await client.chat.complete({
         model: 'mistral-large-2512',

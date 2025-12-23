@@ -111,7 +111,7 @@ export async function saveJudgeResult(
     benchmarkId: string,
     modelName: string,
     runNumber: number,
-    judgeType: 'mimo' | 'mistral',
+    judgeType: 'mimo' | 'secondJudgeM',
     result: { scores: any; reasoning: string; rawResponse: string }
 ): Promise<void> {
     const benchmark = await loadBenchmark(benchmarkId);
@@ -134,10 +134,10 @@ export async function saveJudgeResult(
         `run_${runNumber}`
     );
 
-    await fs.writeFile(
-        path.join(runDir, `judge_${judgeType}.md`),
-        `# Ocena: ${judgeType === 'mimo' ? 'Xiaomi MiMo-V2-Flash' : 'Mistral Small'}\n\n## Wyniki\n\n\`\`\`json\n${JSON.stringify(result.scores, null, 2)}\n\`\`\`\n\n## Uzasadnienie\n\n${result.reasoning}`
-    );
+    const judgeName = judgeType === 'mimo' ? 'Xiaomi MiMo-V2-Flash' : 'Nvidia Nemotron 3 Nano 30B';
+    const content = `# Ocena: ${judgeName}\n\n## Wyniki\n\n\`\`\`json\n${JSON.stringify(result.scores, null, 2)}\n\`\`\`\n\n## Uzasadnienie\n\n${result.reasoning}`;
+
+    await fs.writeFile(path.join(runDir, `judge_${judgeType}.md`), content);
 
     await saveBenchmark(benchmark);
 }
@@ -213,15 +213,15 @@ export async function savePairwiseResult(
 | Judge | Winner |
 |-------|--------|
 | MiMo | ${comparison.mimoWinner} |
-| Mistral | ${comparison.mistralWinner} |
+| Nemotron | ${comparison.secondJudgeMWinner} |
 
 ## MiMo Reasoning
 
 ${comparison.mimoReasoning || 'N/A'}
 
-## Mistral Reasoning
+## Nemotron Reasoning
 
-${comparison.mistralReasoning || 'N/A'}
+${comparison.secondJudgeMReasoning || 'N/A'}
 `
     );
 
