@@ -2,7 +2,7 @@ import cliProgress from 'cli-progress';
 import chalk from 'chalk';
 import ora from 'ora';
 import { judgeMiMo, pairwiseMiMo } from './openrouter.js';
-import { judgeMistral, pairwiseMistral } from './mistral.js';
+import { judgeSecond, pairwiseSecond } from './second-judge.js';
 import { loadBenchmark, saveBenchmark, saveJudgeResult, getModelOutputs, savePairwiseResult } from '../storage.js';
 import { SCORE_WEIGHTS, type Scores, type BenchmarkResult, type ModelResult, type PairwiseComparison } from '../types.js';
 
@@ -89,18 +89,23 @@ export async function runJudges(benchmarkId: string, skipCache: boolean = false,
         await saveBenchmark(benchmark);
     }
 
+    // Determine which models to process
+    const modelsToProcess = targetModel
+        ? benchmark.models.filter(m => m.modelName === targetModel)
+        : benchmark.models;
+
     // Count runs that need judging (not already cached)
     let runsToJudge = 0;
     let cachedRuns = 0;
 
-    for (const model of benchmark.models) {
+    for (const model of modelsToProcess) {
         for (const run of model.runs) {
             const needsMimo = !run.judges?.mimo;
-            const needsMistral = !run.judges?.mistral;
+            const needsGemini = !run.judges?.secondJudgeM;
             if (needsMimo) runsToJudge++;
-            if (needsMistral) runsToJudge++;
+            if (needsGemini) runsToJudge++;
             if (!needsMimo) cachedRuns++;
-            if (!needsMistral) cachedRuns++;
+            if (!needsGemini) cachedRuns++;
         }
     }
 
@@ -123,59 +128,77 @@ export async function runJudges(benchmarkId: string, skipCache: boolean = false,
         progressBar.start(runsToJudge, 0, { status: 'Starting...' });
         let completed = 0;
 
-        for (const model of benchmark.models) {
+        for (const model of modelsToProcess) {
             for (const run of model.runs) {
-                // Judge with MiMo (skip if cached)
-                if (!run.judges?.mimo) {
+                const needsMimo = !run.judges?.mimo;
+                const needsSecond = !run.judges?.secondJudgeM;
+
+                // Run both judges in parallel if both needed
+                const judgePromises: Promise<void>[] = [];
+
+                // Update status once before parallel execution
+                if (needsMimo && needsSecond) {
+                    progressBar.update(completed, { status: `Both: ${model.modelName} run ${run.runNumber}` });
+                } else if (needsMimo) {
                     progressBar.update(completed, { status: `MiMo: ${model.modelName} run ${run.runNumber}` });
-                    try {
-                        const mimoResult = await withRetry(
-                            () => judgeMiMo(run.output),
-                            'MiMo',
-                            progressBar
-                        );
-                        if (mimoResult) {
-                            await saveJudgeResult(benchmarkId, model.modelName, run.runNumber, 'mimo', mimoResult);
-                            run.judges = run.judges || {};
-                            run.judges.mimo = mimoResult;
-                        }
-                    } catch (error: any) {
-                        console.log(chalk.red(`\n❌ MiMo error: ${error.message}`));
-                    }
-                    completed++;
-                    progressBar.update(completed);
+                } else if (needsSecond) {
+                    progressBar.update(completed, { status: `Judge2: ${model.modelName} run ${run.runNumber}` });
                 }
 
-                // Judge with Mistral (skip if cached)
-                if (!run.judges?.mistral) {
-                    progressBar.update(completed, { status: `Mistral: ${model.modelName} run ${run.runNumber}` });
-                    try {
-                        const mistralResult = await withRetry(
-                            () => judgeMistral(run.output),
-                            'Mistral',
-                            progressBar
-                        );
-                        if (mistralResult) {
-                            await saveJudgeResult(benchmarkId, model.modelName, run.runNumber, 'mistral', mistralResult);
-                            run.judges = run.judges || {};
-                            run.judges.mistral = mistralResult;
+                if (needsMimo) {
+                    judgePromises.push((async () => {
+                        try {
+                            const mimoResult = await withRetry(
+                                () => judgeMiMo(run.output, run.tokenCount),
+                                'MiMo',
+                                progressBar
+                            );
+                            if (mimoResult) {
+                                await saveJudgeResult(benchmarkId, model.modelName, run.runNumber, 'mimo', mimoResult);
+                                run.judges = run.judges || {};
+                                run.judges.mimo = mimoResult;
+                            }
+                        } catch (error: any) {
+                            console.log(chalk.red(`\n❌ MiMo error: ${error.message}`));
                         }
-                    } catch (error: any) {
-                        console.log(chalk.red(`\n❌ Mistral error: ${error.message}`));
-                    }
-                    completed++;
-                    progressBar.update(completed);
+                        completed++;
+                        progressBar.update(completed);
+                    })());
                 }
+
+                if (needsSecond) {
+                    judgePromises.push((async () => {
+                        try {
+                            const secondResult = await withRetry(
+                                () => judgeSecond(run.output, run.tokenCount),
+                                'Judge2',
+                                progressBar
+                            );
+                            if (secondResult) {
+                                await saveJudgeResult(benchmarkId, model.modelName, run.runNumber, 'secondJudgeM', secondResult);
+                                run.judges = run.judges || {};
+                                run.judges.secondJudgeM = secondResult;
+                            }
+                        } catch (error: any) {
+                            console.log(chalk.red(`\n❌ Judge2 error: ${error.message}`));
+                        }
+                        completed++;
+                        progressBar.update(completed);
+                    })());
+                }
+
+                // Wait for both judges to complete for this run
+                await Promise.all(judgePromises);
 
                 // Calculate average scores for this run
-                if (run.judges?.mimo && run.judges?.mistral) {
-                    run.averageScores = averageScores(run.judges.mimo.scores, run.judges.mistral.scores);
+                if (run.judges?.mimo && run.judges?.secondJudgeM) {
+                    run.averageScores = averageScores(run.judges.mimo.scores, run.judges.secondJudgeM.scores);
                 } else if (run.judges?.mimo) {
                     // Only MiMo succeeded - use its scores directly
                     run.averageScores = { ...run.judges.mimo.scores };
-                } else if (run.judges?.mistral) {
-                    // Only Mistral succeeded - use its scores directly
-                    run.averageScores = { ...run.judges.mistral.scores };
+                } else if (run.judges?.secondJudgeM) {
+                    // Only second judge succeeded - use its scores directly
+                    run.averageScores = { ...run.judges.secondJudgeM.scores };
                 }
             }
 
@@ -242,56 +265,69 @@ export async function runJudges(benchmarkId: string, skipCache: boolean = false,
 
             pairProgress.start(pairsToCompare.length, 0, { status: 'Starting...' });
 
-            for (let i = 0; i < pairsToCompare.length; i++) {
-                const [modelA, modelB] = pairsToCompare[i];
-                const contentA = outputs.get(modelA)!;
-                const contentB = outputs.get(modelB)!;
+            // Process pairs in batches for speed (2 pairs = 4 API calls at a time)
+            const BATCH_SIZE = 2;
 
-                pairProgress.update(i, { status: `${modelA} vs ${modelB}` });
+            for (let batchStart = 0; batchStart < pairsToCompare.length; batchStart += BATCH_SIZE) {
+                const batchEnd = Math.min(batchStart + BATCH_SIZE, pairsToCompare.length);
+                const batch = pairsToCompare.slice(batchStart, batchEnd);
 
-                const comparison: PairwiseComparison = {
-                    modelA,
-                    modelB,
-                    mimoWinner: modelA,
-                    mistralWinner: modelA
-                };
+                pairProgress.update(batchStart, { status: `Pairs ${batchStart + 1}-${batchEnd} of ${pairsToCompare.length}` });
 
-                // MiMo comparison
-                try {
-                    const mimoResult = await withRetry(
-                        () => pairwiseMiMo(modelA, contentA, modelB, contentB),
-                        'MiMo pairwise',
-                        pairProgress
-                    );
-                    if (mimoResult) {
-                        comparison.mimoWinner = mimoResult.winner === 'A' ? modelA : modelB;
-                        comparison.mimoReasoning = mimoResult.reasoning;
-                    }
-                } catch (error: any) {
-                    console.log(chalk.red(`\n❌ MiMo pairwise error: ${error.message}`));
-                }
+                // Process all pairs in this batch in parallel
+                const batchPromises = batch.map(async ([modelA, modelB]) => {
+                    const contentA = outputs.get(modelA)!;
+                    const contentB = outputs.get(modelB)!;
 
-                // Mistral comparison
-                try {
-                    const mistralResult = await withRetry(
-                        () => pairwiseMistral(modelA, contentA, modelB, contentB),
-                        'Mistral pairwise',
-                        pairProgress
-                    );
-                    if (mistralResult) {
-                        comparison.mistralWinner = mistralResult.winner === 'A' ? modelA : modelB;
-                        comparison.mistralReasoning = mistralResult.reasoning;
-                    }
-                } catch (error: any) {
-                    console.log(chalk.red(`\n❌ Mistral pairwise error: ${error.message}`));
-                }
+                    const comparison: PairwiseComparison = {
+                        modelA,
+                        modelB,
+                        mimoWinner: modelA,
+                        secondJudgeMWinner: modelA
+                    };
 
-                benchmark.pairwiseComparisons.push(comparison);
+                    // Run both judges for this pair in parallel
+                    const pairwisePromises: Promise<void>[] = [];
 
-                // Save immediately to disk for caching
-                await savePairwiseResult(benchmarkId, comparison);
+                    pairwisePromises.push((async () => {
+                        try {
+                            const mimoResult = await withRetry(
+                                () => pairwiseMiMo(modelA, contentA, modelB, contentB),
+                                'MiMo pairwise',
+                                pairProgress
+                            );
+                            if (mimoResult) {
+                                comparison.mimoWinner = mimoResult.winner === 'A' ? modelA : modelB;
+                                comparison.mimoReasoning = mimoResult.reasoning;
+                            }
+                        } catch (error: any) {
+                            console.log(chalk.red(`\n❌ MiMo pairwise error: ${error.message}`));
+                        }
+                    })());
 
-                pairProgress.update(i + 1);
+                    pairwisePromises.push((async () => {
+                        try {
+                            const secondResult = await withRetry(
+                                () => pairwiseSecond(modelA, contentA, modelB, contentB),
+                                'Judge2 pairwise',
+                                pairProgress
+                            );
+                            if (secondResult) {
+                                comparison.secondJudgeMWinner = secondResult.winner === 'A' ? modelA : modelB;
+                                comparison.secondJudgeMReasoning = secondResult.reasoning;
+                            }
+                        } catch (error: any) {
+                            console.log(chalk.red(`\n❌ Judge2 pairwise error: ${error.message}`));
+                        }
+                    })());
+
+                    await Promise.all(pairwisePromises);
+                    benchmark.pairwiseComparisons!.push(comparison);
+                    await savePairwiseResult(benchmarkId, comparison);
+                });
+
+                await Promise.all(batchPromises);
+                pairProgress.update(batchEnd);
             }
 
             pairProgress.stop();
@@ -304,7 +340,7 @@ export async function runJudges(benchmarkId: string, skipCache: boolean = false,
 
         for (const comp of benchmark.pairwiseComparisons) {
             wins.set(comp.mimoWinner, (wins.get(comp.mimoWinner) || 0) + 1);
-            wins.set(comp.mistralWinner, (wins.get(comp.mistralWinner) || 0) + 1);
+            wins.set(comp.secondJudgeMWinner, (wins.get(comp.secondJudgeMWinner) || 0) + 1);
         }
 
         // Calculate comparative rankings based on win count
@@ -317,10 +353,10 @@ export async function runJudges(benchmarkId: string, skipCache: boolean = false,
 
         // Build comparative analysis
         let analysis = '## Pairwise Comparison Results\n\n';
-        analysis += '| Match | MiMo Winner | Mistral Winner |\n';
-        analysis += '|-------|-------------|----------------|\n';
+        analysis += '| Match | MiMo Winner | Nemotron Winner |\n';
+        analysis += '|-------|-------------|---------------|\n';
         for (const comp of benchmark.pairwiseComparisons) {
-            analysis += `| ${comp.modelA} vs ${comp.modelB} | ${comp.mimoWinner} | ${comp.mistralWinner} |\n`;
+            analysis += `| ${comp.modelA} vs ${comp.modelB} | ${comp.mimoWinner} | ${comp.secondJudgeMWinner} |\n`;
         }
         analysis += '\n## Win Counts\n\n';
         for (const [name, count] of sortedByWins) {

@@ -4,9 +4,9 @@ import type { Scores, JudgeResult } from '../types.js';
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
-export async function judgeGemini(noteContent: string): Promise<JudgeResult> {
+export async function judgeGemini(noteContent: string, tokenCount: number): Promise<JudgeResult> {
     const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
-    const prompt = buildIndividualPrompt(noteContent);
+    const prompt = buildIndividualPrompt(noteContent, tokenCount);
 
     const result = await model.generateContent(prompt);
     const rawResponse = result.response.text();

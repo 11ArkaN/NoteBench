@@ -55,8 +55,131 @@ async function callWithKeyRotation<T>(fn: (client: OpenAI) => Promise<T>): Promi
     throw lastError;
 }
 
-export async function judgeMiMo(noteContent: string): Promise<JudgeResult> {
-    const prompt = buildIndividualPrompt(noteContent);
+// Try to extract and parse JSON from response, with fallback extraction
+function extractScoresFromResponse(rawResponse: string): { scores: any; reasoning: string } | null {
+    // Strip markdown code fences if present
+    let cleanedResponse = rawResponse
+        .replace(/```json\s*/gi, '')
+        .replace(/```\s*/g, '')
+        .trim();
+
+    // First try: standard JSON extraction
+    const jsonMatch = cleanedResponse.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+        try {
+            const parsed = JSON.parse(jsonMatch[0]);
+            if (parsed.scores) {
+                // Handle reasoning being an object (convert to string)
+                let reasoning = parsed.reasoning;
+                if (typeof reasoning === 'object' && reasoning !== null) {
+                    reasoning = Object.entries(reasoning)
+                        .map(([key, val]) => `${key}: ${val}`)
+                        .join('\n\n');
+                }
+                return { scores: parsed.scores, reasoning: reasoning || '' };
+            }
+        } catch {
+            // Continue to fallback
+        }
+    }
+
+    // Fallback: extract individual scores using regex
+    const extractNumber = (key: string): number => {
+        const patterns = [
+            new RegExp(`"${key}"\\s*:\\s*(\\d+)`, 'i'),
+            new RegExp(`${key}['"]?\\s*:\\s*(\\d+)`, 'i'),
+            new RegExp(`${key}\\s*=\\s*(\\d+)`, 'i'),
+        ];
+        for (const pattern of patterns) {
+            const match = rawResponse.match(pattern);
+            if (match) return parseInt(match[1], 10);
+        }
+        return 50; // Default
+    };
+
+    const scores = {
+        length: extractNumber('length'),
+        quality: extractNumber('quality'),
+        formatting: extractNumber('formatting'),
+        latex: extractNumber('latex'),
+        listPenalty: extractNumber('listPenalty')
+    };
+
+    // Check if we got any real scores (not all defaults)
+    const hasScores = Object.values(scores).some(v => v !== 50);
+    if (hasScores) {
+        const reasoningMatch = rawResponse.match(/reasoning['"]?\s*:\s*['"]([^"']+)['"]|reasoning['"]?\s*:\s*`([^`]+)`/i);
+        return {
+            scores,
+            reasoning: reasoningMatch ? (reasoningMatch[1] || reasoningMatch[2] || '') : 'Scores extracted from malformed response'
+        };
+    }
+
+    return null;
+}
+
+// Extract pairwise result with fallback
+function extractPairwiseFromResponse(rawResponse: string): { winner: 'A' | 'B'; confidence: number; reasoning: string } | null {
+    // Strip markdown code fences if present
+    let cleanedResponse = rawResponse
+        .replace(/```json\s*/gi, '')
+        .replace(/```\s*/g, '')
+        .trim();
+
+    // First try: standard JSON extraction
+    const jsonMatch = cleanedResponse.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+        try {
+            const parsed = JSON.parse(jsonMatch[0]);
+            if (parsed.winner) {
+                // Handle reasoning being an object
+                let reasoning = parsed.reasoning;
+                if (typeof reasoning === 'object' && reasoning !== null) {
+                    reasoning = Object.entries(reasoning)
+                        .map(([key, val]) => `${key}: ${val}`)
+                        .join('\n\n');
+                }
+                return {
+                    winner: parsed.winner === 'A' ? 'A' : 'B',
+                    confidence: parsed.confidence || 5,
+                    reasoning: reasoning || ''
+                };
+            }
+        } catch {
+            // Continue to fallback
+        }
+    }
+
+    // Fallback: extract using regex
+    const winnerMatch = rawResponse.match(/winner['"]?\s*:\s*['"]?([AB])['"]?/i);
+    const confidenceMatch = rawResponse.match(/confidence['"]?\s*:\s*(\d+)/i);
+    const reasoningMatch = rawResponse.match(/reasoning['"]?\s*:\s*['"]([^"']{10,})['"]|reasoning['"]?\s*:\s*`([^`]+)`/i);
+
+    if (winnerMatch) {
+        return {
+            winner: winnerMatch[1].toUpperCase() === 'A' ? 'A' : 'B',
+            confidence: confidenceMatch ? parseInt(confidenceMatch[1], 10) : 5,
+            reasoning: reasoningMatch ? (reasoningMatch[1] || reasoningMatch[2] || '') : ''
+        };
+    }
+
+    // Last resort: check for mentions of "A" or "B" as winner
+    const mentionsA = (rawResponse.match(/notatka\s*A|model\s*A|winner.*A/gi) || []).length;
+    const mentionsB = (rawResponse.match(/notatka\s*B|model\s*B|winner.*B/gi) || []).length;
+
+    if (mentionsA > 0 || mentionsB > 0) {
+        return {
+            winner: mentionsA >= mentionsB ? 'A' : 'B',
+            confidence: 1,
+            reasoning: 'Extracted from response analysis'
+        };
+    }
+
+    return null;
+}
+
+export async function judgeMiMo(noteContent: string, tokenCount: number): Promise<JudgeResult> {
+    const prompt = buildIndividualPrompt(noteContent, tokenCount);
 
     const response = await callWithKeyRotation(client =>
         client.chat.completions.create({
@@ -70,25 +193,22 @@ export async function judgeMiMo(noteContent: string): Promise<JudgeResult> {
 
     const rawResponse = response.choices[0]?.message?.content || '';
 
-    try {
-        const jsonMatch = rawResponse.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error('No JSON found in response');
+    const extracted = extractScoresFromResponse(rawResponse);
 
-        const parsed = JSON.parse(jsonMatch[0]);
-
+    if (extracted) {
         return {
-            scores: normalizeScores(parsed.scores),
-            reasoning: parsed.reasoning || '',
-            rawResponse
-        };
-    } catch (error) {
-        console.error('Failed to parse MiMo response:', error);
-        return {
-            scores: getDefaultScores(),
-            reasoning: `Parse error: ${rawResponse.substring(0, 500)}`,
+            scores: normalizeScores(extracted.scores),
+            reasoning: extracted.reasoning,
             rawResponse
         };
     }
+
+    console.error('Failed to extract scores from MiMo response');
+    return {
+        scores: getDefaultScores(),
+        reasoning: `Parse error: ${rawResponse.substring(0, 500)}`,
+        rawResponse
+    };
 }
 
 export interface PairwiseResult {
@@ -117,23 +237,17 @@ export async function pairwiseMiMo(
 
     const rawResponse = response.choices[0]?.message?.content || '';
 
-    try {
-        const jsonMatch = rawResponse.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error('No JSON found');
+    const extracted = extractPairwiseFromResponse(rawResponse);
 
-        const parsed = JSON.parse(jsonMatch[0]);
-        return {
-            winner: parsed.winner === 'A' ? 'A' : 'B',
-            confidence: parsed.confidence || 5,
-            reasoning: parsed.reasoning || ''
-        };
-    } catch {
-        return {
-            winner: 'A',
-            confidence: 1,
-            reasoning: `Parse error: ${rawResponse.substring(0, 200)}`
-        };
+    if (extracted) {
+        return extracted;
     }
+
+    return {
+        winner: 'A',
+        confidence: 1,
+        reasoning: `Parse error: ${rawResponse.substring(0, 200)}`
+    };
 }
 
 function normalizeScores(scores: any): Scores {

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://notebench.vercel.app"),
   title: {
     default: "NoteBench - AI Lecture Notes Benchmark",
     template: "%s | NoteBench",
@@ -30,17 +30,21 @@ export const metadata: Metadata = {
     title: "NoteBench - AI Lecture Notes Benchmark",
     description: "Benchmarking AI models on generating comprehensive lecture notes in Polish.",
     siteName: "NoteBench",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "NoteBench - AI Lecture Notes Benchmark",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "NoteBench - AI Lecture Notes Benchmark",
     description: "Benchmarking AI models on generating comprehensive lecture notes.",
     creator: "@notebench",
-  },
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    images: ["/opengraph-image"],
   },
 };
 

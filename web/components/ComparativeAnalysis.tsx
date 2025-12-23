@@ -10,7 +10,8 @@ interface PairwiseResult {
     modelA: string;
     modelB: string;
     mimoWinner: string;
-    mistralWinner: string;
+    mistralWinner?: string;
+    secondJudgeMWinner?: string; // New field name
 }
 
 interface ModelStats {
@@ -21,9 +22,15 @@ interface ModelStats {
     points: number; // 2 for win, 1 for draw
 }
 
+// Helper to get the second judge winner (supports both old and new field names)
+function getSecondJudgeWinner(match: PairwiseResult): string {
+    return match.secondJudgeMWinner || match.mistralWinner || match.modelA;
+}
+
 function parseAnalysis(analysis: string): PairwiseResult[] {
     const results: PairwiseResult[] = [];
-    const tableMatch = analysis.match(/\| Match \| MiMo Winner \| Mistral Winner \|[\s\S]*?(?=\n\n|$)/);
+    // Match both old "Mistral Winner" and new "Nemotron Winner" column headers
+    const tableMatch = analysis.match(/\| Match \| MiMo Winner \| (?:Mistral|Nemotron) Winner \|[\s\S]*?(?=\n\n|$)/);
 
     if (tableMatch) {
         const lines = tableMatch[0].split('\n').slice(2);
@@ -32,11 +39,13 @@ function parseAnalysis(analysis: string): PairwiseResult[] {
                 const parts = line.split('|').map(p => p.trim()).filter(Boolean);
                 if (parts.length === 3) {
                     const [modelA, modelB] = parts[0].split(' vs ').map(s => s.trim());
+                    // Handle "undefined" string as actual model fallback
+                    const secondWinner = parts[2] === 'undefined' ? modelA : parts[2];
                     results.push({
                         modelA,
                         modelB,
                         mimoWinner: parts[1],
-                        mistralWinner: parts[2]
+                        secondJudgeMWinner: secondWinner
                     });
                 }
             }
@@ -69,12 +78,13 @@ export function ComparativeAnalysis({ analysis }: ComparativeAnalysisProps) {
     });
 
     pairwise.forEach(match => {
-        const { modelA, modelB, mimoWinner, mistralWinner } = match;
+        const { modelA, modelB, mimoWinner } = match;
+        const secondWinner = getSecondJudgeWinner(match);
 
         // Count votes for A
         let votesA = 0;
         if (mimoWinner === modelA) votesA++;
-        if (mistralWinner === modelA) votesA++;
+        if (secondWinner === modelA) votesA++;
 
         // Determine result for A
         let resultA: 'win' | 'loss' | 'draw';
