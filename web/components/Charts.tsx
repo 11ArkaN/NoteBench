@@ -33,24 +33,62 @@ ChartJS.register(
     ArcElement
 );
 
-// HSL to Hex approximate conversion for ChartJS internal usage where CSS variables might be tricky
-// But we can mostly use the hex codes we defined in CSS for consistency
-const COLORS = {
-    primary: '#8b5cf6',     // Vibrant Purple
-    secondary: '#f97316',   // Neon Orange
-    tertiary: '#10b981',    // Neon Green
-    quaternary: '#06b6d4',  // Neon Cyan
-    quinary: '#eab308',     // Neon Yellow
-    senary: '#ec4899',      // Neon Pink
-    septenary: '#3b82f6',   // Blue
-    octonary: '#14b8a6',    // Teal
-    nonary: '#f43f5e',      // Rose
-    denary: '#a855f7',      // Purple Lighter
-    undenary: '#fb923c',    // Orange Lighter
-    duodenary: '#22c55e',   // Green Lighter
-};
+// Dynamic color generation using HSL for unlimited distinct colors
+// Uses golden ratio for optimal hue distribution
+function hslToHex(h: number, s: number, l: number): string {
+    s /= 100;
+    l /= 100;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n: number) => {
+        const k = (n + h / 30) % 12;
+        const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * color).toString(16).padStart(2, '0');
+    };
+    return `#${f(0)}${f(8)}${f(4)}`;
+}
 
-const MODEL_COLORS = Object.values(COLORS);
+// Generate an array of visually distinct colors based on count
+// Uses golden ratio (0.618...) to distribute hues evenly around the color wheel
+function generateDistinctColors(count: number): string[] {
+    const colors: string[] = [];
+    const goldenRatioConjugate = 0.618033988749895;
+
+    // Start with a vibrant purple hue (similar to our primary color)
+    let hue = 270;
+
+    for (let i = 0; i < count; i++) {
+        // Use alternating saturation and lightness for more variety
+        const saturation = 70 + (i % 3) * 10; // 70%, 80%, 90%
+        const lightness = 55 + (i % 2) * 10;  // 55%, 65%
+
+        colors.push(hslToHex(hue % 360, saturation, lightness));
+
+        // Use golden ratio to get next hue for optimal distribution
+        hue += 360 * goldenRatioConjugate;
+    }
+
+    return colors;
+}
+
+// Cache for generated colors to avoid regenerating on every render
+const colorCache = new Map<number, string[]>();
+
+function getModelColors(modelCount: number): string[] {
+    if (!colorCache.has(modelCount)) {
+        colorCache.set(modelCount, generateDistinctColors(modelCount));
+    }
+    return colorCache.get(modelCount)!;
+}
+
+// Create a color map for models - ensures same model always gets same color across all charts
+function buildModelColorMap(models: { modelName: string }[]): Map<string, string> {
+    const colors = getModelColors(models.length);
+    const colorMap = new Map<string, string>();
+    models.forEach((model, i) => {
+        colorMap.set(model.modelName, colors[i]);
+    });
+    return colorMap;
+}
 
 // Common Chart Options ensuring square aesthetics
 const commonOptions = {
@@ -87,13 +125,16 @@ export function TokenCountChart({ models }: ChartProps) {
         (a, b) => (b.averageTokenCount || 0) - (a.averageTokenCount || 0)
     );
 
+    // Use original models order for consistent colors across all charts
+    const colorMap = buildModelColorMap(models);
+
     const data = {
         labels: sortedModels.map((m) => m.modelName),
         datasets: [
             {
                 label: 'Average Token Count',
                 data: sortedModels.map((m) => m.averageTokenCount || 0),
-                backgroundColor: sortedModels.map((_, i) => MODEL_COLORS[i % MODEL_COLORS.length]),
+                backgroundColor: sortedModels.map((m) => colorMap.get(m.modelName)!),
                 borderColor: 'transparent',
                 borderWidth: 0,
                 barThickness: 32,
@@ -141,13 +182,16 @@ export function OverallScoreChart({ models }: ChartProps) {
     const yMin = Math.max(0, Math.floor(minScore - padding));
     const yMax = Math.min(100, Math.ceil(maxScore + padding));
 
+    // Use original models order for consistent colors across all charts
+    const colorMap = buildModelColorMap(models);
+
     const data = {
         labels: sortedModels.map((m) => m.modelName),
         datasets: [
             {
                 label: 'Overall Score',
                 data: scores,
-                backgroundColor: sortedModels.map((_, i) => MODEL_COLORS[i % MODEL_COLORS.length]),
+                backgroundColor: sortedModels.map((m) => colorMap.get(m.modelName)!),
                 borderColor: 'transparent',
                 borderWidth: 0,
                 borderRadius: 0,
@@ -220,11 +264,13 @@ export function RadarComparisonChart({ models }: ChartProps) {
     };
 
     const filteredModels = models.filter(m => visibleModels.has(m.modelName));
+    // Use original models order for consistent colors across all charts
+    const colorMap = buildModelColorMap(models);
 
     const data = {
         labels: ['Length', 'Quality', 'Format', 'LaTeX', 'No Lists'],
-        datasets: filteredModels.map((model, i) => {
-            const originalIndex = models.findIndex(m => m.modelName === model.modelName);
+        datasets: filteredModels.map((model) => {
+            const color = colorMap.get(model.modelName)!;
             return {
                 label: model.modelName,
                 data: [
@@ -234,10 +280,10 @@ export function RadarComparisonChart({ models }: ChartProps) {
                     model.finalScores?.latex || 0,
                     model.finalScores?.listPenalty || 0,
                 ],
-                backgroundColor: `${MODEL_COLORS[originalIndex % MODEL_COLORS.length]}20`,
-                borderColor: MODEL_COLORS[originalIndex % MODEL_COLORS.length],
+                backgroundColor: `${color}20`,
+                borderColor: color,
                 borderWidth: 2,
-                pointBackgroundColor: MODEL_COLORS[originalIndex % MODEL_COLORS.length],
+                pointBackgroundColor: color,
                 pointBorderColor: '#18181b',
                 pointBorderWidth: 2,
                 pointRadius: 4,
@@ -311,7 +357,7 @@ export function RadarComparisonChart({ models }: ChartProps) {
                                 />
                                 <span
                                     className="w-3 h-3"
-                                    style={{ backgroundColor: MODEL_COLORS[i % MODEL_COLORS.length] }}
+                                    style={{ backgroundColor: colorMap.get(model.modelName) }}
                                 />
                                 <span className="text-sm">{model.modelName}</span>
                             </label>

@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 35,
+  "length": 32,
   "quality": 90,
-  "formatting": 90,
+  "formatting": 95,
   "latex": 50,
-  "listPenalty": 95,
+  "listPenalty": 90,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Długość notatki wynosi 8694 tokenów, co jest mniejsze od 12 000 tokenów (kryterium średniej długości), więc otrzymuje niższy wynik, choć jest większa od 3 000 tokenów. Notatka jest bardzo szczegółowa, z definicjami, przykładami i analizami, co pozwala na zrozumienie nawet bez wcześniejszej wiedzy, więc wysoka ocena. Poprawnie używane są nagłówki (##, ###), listy i formatowanie, więc wysoka ocena. Nie ma równań matematycznych, więc neutralna ocena 50 punktów. Listy są używane tylko w przypadkach koniecznych (np. kroki w procesie RTB), więc niewielka kara.
+Notatka ma długość 8694 tokenów, co leży między 3 000 a 12 000 tokenów. Według kryteriów, nie osiąga najwyższej kategorii (25000+ tokenów), ale też nie jest zbyt krótka, więc otrzymuje umierną ocenę. Opis jest bardzo szczegółowy, z wyraźnymi definicjami pojęć i kontekstem, co pozwala na zrozumienie nawet bez wcześniejszej wiedzy, więc ocena jakości jest wysoka. Formatowanie w markdown jest poprawne, z odpowiednim użyciem nagłówków (##, ###) i czytelną strukturą dokumentu, bez ewidentnych błędów. Niestety, nie ma równań matematycznych, więc według kryteriów otrzymuje neutralną ocenę 50 punktów. Użycie list jest umiarenie i zgodne z kontekstem (np. listy typów pracowników czy reguł), więc kara jest minimalna, a ocena jest wysoka.

@@ -9,32 +9,20 @@
 
 ## MiMo Reasoning
 
-Notatka B jest zdecydowanie lepsza pod każdym niemal względem. Poniżej szczegółowa analiza zgodna z podanymi kryteriami:
+Notatka B jest zdecydowanie lepsza pod każdym kluczowym kryterium, szczególnie pod względem długości i szczegółowości, co stanowi 60% wagi oceny. 
 
-**1. DŁUGOŚĆ (60%):**
-Notatka B jest niemal dwukrotnie dłuższa (43 423 znaki vs 26 852 znaków). Co ważniejsze, ta dodatkowa objętość to nie 'zapychacz', a rzeczywiste, merytoryczne rozwinięcie tematu. Notatka A często operuje suchymi faktami lub opisem slajdów ('na slajdzie widzimy...'), podczas gdy Notatka B tłumaczy kontekst, przytacza przykłady i rozwija wątki. Na przykład:
-*   **Big Data:** Notatka A wymienia tylko 'responsywność' i 'ścieżkę użytkownika'. Notatka B dodaje analizę logów, planowanie CDN, wykrywanie błędów w oparciu o dane produkcyjne.
-*   **KSeF:** Notatka B dodaje kluczowe wyjaśnienie, *dlaczego* JPK był niewystarczający (opóźnienie czasowe) i jak KSeF to rozwiązuje.
-*   **RTB:** Notatka B lepiej opisuje rolę brokerów danych i platform (SSP/DSP/DMP).
-*   **Socjotechnika:** Notatka B znacznie lepiej rozwija opis reguł Cialdiniego, dodając przykłady i psychologiczne uzasadnienie (np. ewolucyjne korzenie reguły dowodu społecznego).
-*   **Przykłady banków:** Notatka B dodaje kluczowy wątek 'winy systemowej' w Idea Banku (dlaczego informatyk też ponosi odpowiedzialność) oraz lepiej wyjaśnia kontekst historyczny zmian w BZ WBK.
-*   **Zarządzanie ryzykiem:** Notatka B wprowadza pojęcie 'aktywa' i 'wartości informacji' w kontekście ataku (kto inny może chcieć dane bardziej niż my).
-Notatka B jest po prostu kompleksowym opracowaniem, a Notatka A - streszczeniem slajdów.
+1. DŁUGOŚĆ (60%): Notatka B jest niemal dwukrotnie dłuższa (43423 vs 26852 znaków). Co ważniejsze, ta dodatkowa objętość nie jest 'zapychaczem', ale zawiera znacznie bogatsze wyjaśnienia, rozwinięcia i kontekst. Notatka A jest podsumowaniem slajdów, Notatka B jest transkrypcją wykładu z rozbudowanymi komentarzami. 
 
-**2. JAKOŚĆ OPISU (15%):**
-Notatka B wygrywa zdecydowanie. Posługuje się językiem bardziej akademickim i precyzyjnym. Wyjaśnia przyczyny i skutki, a nie tylko opisuje zjawiska. Notatka A jest bardziej 'płaska'. Notatka B potrafi oddać niuanse, np. że 'zniżka za dane' to na razie hipoteza teoretyczna, ale technicznie możliwa, podczas gdy Notatka A podaje to jako potencjalny fakt bez zastrzeżeń. Notatka B lepiej integruje wiedzę z różnych slajdów w spójną narrację.
+2. JAKOŚĆ OPISU (15%): Notatka B oferuje znacznie głębsze zrozumienie tematu. Wyjaśnia 'dlaczego' i 'jak' (np. szczegółowo opisuje proces aukcji RTB, psychologię socjotechniki, mechanizmy synchronizacji ciasteczek). Notatka A jest bardziej powierzchowna, wymienia fakty bez głębszego kontekstu. 
 
-**3. FORMATOWANIE (10%):**
-Notatka B jest dłuższa, ale struktura jest równie dobra (rozwijane nagłówki, akapity). Notatka A używa co prawda wyróżnień '==Screenshot==', ale Notatka B w sekcji 'Orientacyjne miejsca wstawienia zdjęć' oferuje praktyczny przewodnik po slajdach, co jest równie użyteczne. Obydwie są poprawne, ale B jest bogatsza w treść przy zachowaniu czytelności.
+3. FORMATOWANIE (10%): Notatka B jest bardziej czytelna i uporządkowana. Posiada logiczną strukturę z podsumowaniami i przewodnikiem po slajdach, co ułatwia nawigację. Notatka A jest gęsta i mniej przejrzysta. 
 
-**4. BRAK NADMIERNYCH LIST (10%):**
-Obie notatki używają list punktowanych i wypunktowań. Notatka B używa ich nawet częściej (np. długie listy reguł socjotechniki, listy w sekcji banków), ale są one uzasadnione merytorycznie i służą przejrzystości złożonych tematów. Nie są to 'listy dla list'. W tym kryterium remis, ale ze względu na wyższą ogólną jakość B, nie wpływa to na werdykt.
+4. BRAK NADMIERNYCH LIST (10%): Notatka B jest w przeważającej mierze napisana ciągłym tekstem, co jest pożądane w notatkach wykładowych. Notatka A nadmiernie polega na listach punktowanych, co obniża jej wartość merytoryczną w tym kryterium. 
 
-**5. LATEX (5%):**
-Brak równań w obu notatkach. Remis.
+5. LATEX (5%): Obydwie notatki nie wymagają LaTeX, ale Notatka B lepiej radzi sobie z ewentualnymi aspektami matematycznymi poprzez precyzyjny opis słowny. 
 
-**Podsumowanie:** Notatka B jest znacznie obszerniejsza, głębsza merytorycznie i lepiej wyłożona. Notatka A jest poprawna, ale powierzchowna. Wybór jest jednoznaczny.
+Podsumowując, Notatka B jest kompleksowym podręcznikiem do tematu, podczas gdy Notatka A jest jedynie dobrym streszczeniem. Wybór jest jednoznaczny na korzyść B.
 
 ## Nemotron Reasoning
 
-Notatka B jest znacznie dłuższa (43 423 vs 26 852 znaki), co przyczynia się 60% wag, decydując o wygranej. W zakresie jakości opisu obie są szczegółowe, ale notatka A zawiera kluczowy przykład Lex Superior brakujący w B, co może być wadą. Jednak różnica w długości jest dominująca. Formatowanie obu jest porównywalne, bez nadmiernych list. LaTeX nie jest używany w żadnej. Dlatego wybór B jest oczywisty ze względu na wagę długości.
+Notatka B jest znacznie dłuższa (43 423 znaki vs. 26 852), co stanowi 60% kryteria. Choć notatka A ma lepsze opisy (15%), formatowanie (10%) i mniej nadmiernych list (10%), różnica w długości jest tak duża, że przewaga B. Temat nie wymaga równań, więc LaTeX nie ma znaczenia. Długość decyduje o wyborze.

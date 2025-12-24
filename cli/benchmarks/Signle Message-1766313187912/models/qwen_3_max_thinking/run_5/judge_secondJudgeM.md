@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 81,
+  "length": 80,
   "quality": 90,
   "formatting": 95,
   "latex": 50,
-  "listPenalty": 100,
+  "listPenalty": 90,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Ocena długości: Notatka ma 19 978 tokenów, co przekracza 12 000 i jest blisko 25 000, więc otrzymuje wysoki wynik, ale nie pełne 100 punktów. Waga 60% sprawia, że to kluczowy czynnik w ocenie. Ocena jakości: Treść jest szczegółowa, opisująca zarówno mechanizmy techniczne jak i aspekty społeczne, np. w sekcjach o socjotechnice czy e-paragonach. Wysoka jakość opisów i przykładów dają wysoką ocenę. Ocena formatowania: Poprawne użycie nagłówków markdown, brak list i czytelna struktura dokumentu gwarantują wysoką ocenę w tym kryterium. Waga 10% jest mniejsza, ale ważna. Ocena równań LaTeX: Brak potrzeby równań matematycznych w notatce, więc otrzymuje neutralną ocenę 50 punktów. To kryterium ma niewielką wagę w skali oceny. Ocena kary za listy: Praktycznie nie ma żadnych list, tylko tekst opisowy, więc otrzymuje maksymalną ocenę 100 punktów. To dodaje dodatkowych punktów w skali końcowej.
+Notatka ma 19 978 tokenów, co jest znacznie dłuższe niż średnia (~12 000 tokenów), ale krótsza niż wymagana do uzyskania 100 punktów (25 000+). Jest bardzo rozbudowana i szczegółowa, więc uzyskuje wysoki wynik, choć nie maksymalny. Każda sekcja zawiera głębokie wyjaśnienia z przykładami praktycznymi. Umożliwia zrozumienie nawet bez wcześniejszej wiedzy. Treść jest bogata i systematyczna. Poprawnie używane są nagłówki ### i ##. Struktura dokumentu jest czytelna. Brak zbyt złożonych elementów formatowania. Nie ma w notatce żadnych równań matematycznych. Otrzymuje neutralną ocenę 50 punktów, zgodnie z kryteriami. W sekcji 11 występuje jedna niepotrzebna lista punktowana. Reszta notatki opisowa jest tekstowo, bez użycia list. To obniża wynik w tej kategorii.

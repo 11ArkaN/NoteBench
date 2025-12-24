@@ -4,25 +4,23 @@
 
 ```json
 {
-  "length": 50,
-  "quality": 50,
-  "formatting": 50,
+  "length": 24,
+  "quality": 85,
+  "formatting": 90,
   "latex": 50,
-  "listPenalty": 50,
-  "overall": 50
+  "listPenalty": 20,
+  "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Parse error: ```json
-{
-  "scores": {
-    "length": 35,
-    "quality": 95,
-    "formatting": 90,
-    "latex": 50,
-    "listPenalty": 20
-  },
-  "reasoning": {
-    "length": "Notatka jest zrozumiała i merytorycznie bogata, ale pod względem objętości jest daleka od standardów obszernych notatek akademickich. Zawiera około 2500-3000 słów (ok. 15-20k znaków), co w przeliczeniu na tokeny (ok. 5-7k) plasuje się poniżej średniej (12k tokenów) i daleko od wymaganego optimum (25k+). Jest to raczej streszczenie wykładu 
+length: Notatka ma zaledwie 6064 tokeny, co jest wynikiem znacznie poniżej średniej (12 000) i dalekim od bardzo obszernej notatki (25 000+). Zawiera jedynie podstawowe informacje z wykładu, pomijając wiele szczegółów i rozwinięć.
+
+quality: Opis jest zrozumiały dla osoby bez wcześniejszej wiedzy, zawiera przykłady i kontekst, niemniej jednak jest dość skrótowy i nie rozwija w pełni poruszanych tematów.
+
+formatting: Struktura dokumentu jest czytelna, poprawnie użyto nagłówków Markdown oraz wyróżnień, co ułatwia nawigację po materiale.
+
+latex: W notatce nie występują żadne równania matematyczne, toteż przyznano punkty neutralne zgodnie z kryteriami.
+
+listPenalty: Notatka zawiera nadmierne ilości list punktowanych i wyliczeń (zwłaszcza w sekcjach 9 i 12), które zastępują ciągły tekst opisowy, co jest zgodne z kryterium kary.

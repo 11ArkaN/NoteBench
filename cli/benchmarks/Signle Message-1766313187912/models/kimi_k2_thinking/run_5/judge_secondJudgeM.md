@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 62,
+  "length": 60,
   "quality": 90,
-  "formatting": 10,
+  "formatting": 20,
   "latex": 50,
-  "listPenalty": 40,
+  "listPenalty": 100,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Notatka ma 15 199 tokenów, co jest dłuższe niż średnia (~12 000), ale krótsza niż wymagana długość dla maksymalnej oceny. Zawiera szczegółowe wyjaśnienia, ale nie jest obszerna jak w przypadku nad 25 000 tokenów. Treść jest szczegółowa i wyjaśnia techniczne koncepcje z przykładami, co ułatwia zrozumienie nawet bez wcześniejszej wiedzy. Brakuje poprawnej struktury markdana - nie ma nagłówków (##, ###), tylko teksty w bold. To obniża ocenę w tej kategorii. Nie ma równań matematycznych, więc ocena jest neutralna (50 punktów). Notatka zawiera kilka list (np. kroki synchronizacji ciasteczek, typy pracowników), co obniża wynik w tej kategorii. Preferowane byłoby opis w tekście zamiast użycia list.
+Notatka ma 15 199 tokenów, co przekracza średnią długość (~12 000 tokenów). Jest jednak krótsza niż bardzo obszerna (25 000+), dlatego otrzymuje 60 punktów w kategorii długości. Notatka jest szczegółowa, wyjaśniająca każdy temat z przykładami i kontekstem technicznym. To pozwala zrozumieć materiał bez wcześniejszej wiedzy, dlatego otrzymuje wysoką ocenę 90. Nie używa poprawnych nagłówków markdana (##, ###), zastępując je natychmiastowym boldem. To obniża ocenę do 20 punktów w kategorii formatowania. Nie zawiera równań matematycznych, które nie są konieczne w tym temacie. Dlatego otrzymuje neutralną ocenę 50 punktów. Brak list, tylko tekst opisowy, co spełnia kryteria. Dlatego otrzymuje maksymalne 100 punkty w tej kategorii.

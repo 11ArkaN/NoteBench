@@ -5,14 +5,14 @@
 ```json
 {
   "length": 20,
-  "quality": 90,
-  "formatting": 95,
+  "quality": 85,
+  "formatting": 80,
   "latex": 50,
-  "listPenalty": 95,
+  "listPenalty": 30,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Uzasadnienie długości: Notatka ma 6522 tokenów, co jest mniejszościowo niż 12 000 tokenów. Według kryteriów, punkty są proporcjonalne między 3 000 a 12 000 tokenów, co prowadzi do wyniku około 20 punktów. Uzasadnienie jakości: Notatka jest bardzo szczegółowa, z omawianiem wielu tematów i przykładami, co pozwala zrozumieć treść bez wcześniejszej wiedzy, dlatego otrzymuje wysoki wynik 90. Uzasadnienie formatowania: Poprawne użycie nagłówków markdown, struktura dokumentu i umiarkowane użycie list, co daje 95 punktów. Uzasadnienie równań LaTeX: Brak potrzeby użycia równań, więc neutralne 50 punktów. Uzasadnienie kary za listy: Niewielka liczba list, które są niezbędne, więc niewielka kara, wynik 95.
+Wynik w kategorii długości jest niski, ponieważ notatka ma tylko 6522 tokenów, co jest znacznie mniej niż wymagane 25 000 dla maksymalnej oceny. Waga 60% sprawia, że to główny czynnik obniżający ogólną ocenę. Notatka jest dość szczegółowa i wyjaśnia kluczowe pojęcia z przykładami, co jest pozytywne. Jednak niektóre sekcje mogą brakować głębszej analizy lub kontekstu, co utrudnia pełne zrozumienie bez wiedzy poprzedniej. Poprawne użycie nagłówków ## i ### gwarantuje dobre struktury dokumentu. Jednak brak podkreślenia tekstu (bold, italic) i nieznaczące formatowanie wizualne obniżają ocenę w tej kategorii. Kryterium matematycznych równań nie dotyczy notatki, więc otrzymuje standardowe 50 punktów. Brak potrzeby stosowania LaTeX nie wpływa na wynik. Użycie list (m.in. punktowanych i numerowanych) w miejscach, gdzie preferowany byłby ciągły tekst, obniża wynik. Przykłady to opisy struktury sieci wsparcia lub mechanizm RTB, które mogły być sformułowane jako zdania. Mimo to, użycie list nie jest nadmierne, więc kara jest częściowa.

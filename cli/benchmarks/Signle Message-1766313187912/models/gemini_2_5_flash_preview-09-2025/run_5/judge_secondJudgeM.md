@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 20,
-  "quality": 75,
-  "formatting": 85,
+  "length": 47,
+  "quality": 70,
+  "formatting": 90,
   "latex": 50,
-  "listPenalty": 80,
+  "listPenalty": 30,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Notatka ma 7196 tokenów, co jest znacznie krótsza niż 12 000 tokenów (50 punktów). W skali od 0 do 100, jej długość jest niska, więc uzyskuje 20 punktów. Notatka zawiera szczegółowe wyjaśnienia techniczne i koncepcje, jednak niektóre sekcje mogą wymagać wcześniejszych wiedzy (np. system podatkowy polski). Ocena jakości wynosi 75 punktów. Poprawnie użyte są nagłówki ## i ###, struktura dokumentu jest czytelna. Niewłaściwe użycie obrazów w formie tekstowej nie obniża oceny, więc 85 punktów. W notatce nie występują równania matematyczne, więc przypisujemy neutralne 50 punktów. Użycie list jest ograniczone i adekwatne (np. typy JPK), więc karę za listy uznaje się za niewielką, 80 punktów.
+Długość: Notatka ma 7196 tokenów, co jest mniejsze niż 12 000, więc otrzymuje niższy wynik niż średnia długość, uzyskująca około 47 punktów. Jakość opisu: Notatka jest szczegółowa, z wyjaśnieniami i przykładami, jednak niektóre sekcje są skrócone, dlatego 70 punktów. Formatowanie: Poprawne użycie nagłówków (##, ###) i czytelna struktura dokumentu, 90 punktów. Równania LaTeX: Brak potrzeby matematycznych równań, więc neutralne 50 punktów. Kara za listy: Użycie list w miejscu opisowego tekstu (np. w charakterystyce sieci) spowodowało karę, oceniona na 30 punktów.

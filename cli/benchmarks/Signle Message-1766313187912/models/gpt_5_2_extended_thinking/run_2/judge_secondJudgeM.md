@@ -5,8 +5,8 @@
 ```json
 {
   "length": 50,
-  "quality": 90,
-  "formatting": 70,
+  "quality": 95,
+  "formatting": 100,
   "latex": 50,
   "listPenalty": 100,
   "overall": 0
@@ -15,12 +15,4 @@
 
 ## Uzasadnienie
 
-Długość: Notatka ma 12 245 tokenów, co jest blisko średniej długości (~12 000 tokenów), więc otrzymuje 50 punktów. Choć zawiera rozbudowane treści, nie jest wystarczająco długa dla maksymalnej oceny.
-
-Jakość opisu: Notatka jest szczegółowa, wyjaśnia pojęcia techniczne z przykładami i kontekstem, co ułatwia zrozumienie bez wiedzy wcześniejszej. Wartość i struktura sprawiają, że jest oceniana na 90 punktów.
-
-Formatowanie w Markdown: Używane są poprawnie nagłówki (##, ###), ale brakuje wyróżnienia bold/italic, więc ocena wynosi 70 punktów.
-
-Równania LaTeX: W treści nie występują równania, więc przyznaje się neutralna 50 punktów.
-
-Kara za listy: Notatka ma niemal brak list, korzystając z opisowego tekstu, więc otrzymuje maksymalne 100 punkty.
+Notatka ma 12 245 tokenów, co jest niemal na granicy z średnią długością (~12 000 tokenów). Zgodnie z kryteriami, otrzymuje 50 punktów. Notatka jest szczegółowa i wyjaśnia kluczowe pojęcia w sposób przystępny dla osób bez wcześniejszej wiedzy. Wszystkie tematy są opisane w pełni, łącząc techniczne, prawnie i gospodarcze aspekty, co uzasadnia wysoką ocenę 95 punktów. Użycie nagłówków (##, ###) jest poprawne, a struktura dokumentu jest czytelna. Brak błędów w formie Markdown, więc ocena to 100 punktów. Nie ma w notatce żadnych równań matematycznych, więc według kryteriów przyznaje się 50 punktów. Notatka zawiera niemal żadne listy, tekst jest opisowy i zgodny z wymogami, co daje maksymalną ocenę 100 punktów.

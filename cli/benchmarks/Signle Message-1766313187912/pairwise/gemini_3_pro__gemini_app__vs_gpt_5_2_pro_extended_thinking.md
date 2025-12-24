@@ -9,20 +9,8 @@
 
 ## MiMo Reasoning
 
-Notatka B jest zdecydowaniepsza we wszyst k k k k.. not not, not not not not not not not not: not not.. not not not not not not, not not not not not not not not not not. not not not not. not. not, not not not not not not not not. not not not not not not not. not.,.,.:.. not Not not. not not not not not not not. not not not not,.. not not not..: not not not not,
-. not, not not not
-
-
-, not not not
- 
+Porównanie notatek A i B w oparciu o podane kryteria:\n\n**1. DŁUGOŚĆ (60%):**\n- Notatka A: 22,766 znaków. Jest to solidna, długa notatka.\n- Notatka B: 67,500 znaków. Jest ponad **trzy razy dłuższa** od notatki A.\n- Analiza: Różnica w długości jest ogromna i jednoznaczna. Notatka B jest znacznie bardziej rozbudowana, zawiera więcej szczegółów, rozwinięć i wyjaśnień. Zgodnie z kryterium, gdzie długość jest najważniejsza (60%), Notatka B wygrywa zdecydowanie.\n\n**2. JAKOŚĆ OPISU (15%):**\n- Notatka A: Jest poprawna, ale bardziej skondensowana. Czasem używa skrótów myślow\n 
 
 ## Nemotron Reasoning
 
-Długość notatki B (67 500 znaków) jest ponad 3-krotnie większa niż notatki A (22 766 znaków), co jest kluczowym kryterium (60% wag). To pozwala na znacznie bardziej szczegółową, omniczną i rozszerzoną analizę tematów, w tym: 
-
-1. **Jakość opisu**: Notatka B zawiera więcej konkretnych przykładów (np. szczegółowy przepis RTB, analiza ataku na KNF, rozbudowana sekcja o socjotechnice z 7 regułami i ich aplikacjami), głębsze wyjaśnienia techniczne (np. mechanizm synchronizacji ciasteczek, krytyka e-paragonu) oraz dodatkowe konteksty (np. porównanie z prawnymi aspektami). 
-2. **Formatowanie**: Mimo że obie notatki używają list, notatka B ma lepszą struktурę (np. podział na sekcje z podtytułami, wyjaśnienia nieliniowe), co sprawia, że informacje są bardziej przystępne. 
-3. **Unikanie nadmiernych list**: Oba teksty używają listy, ale notatka B je zróżnicowuje (np. przypisuje do nich analizy, porównania), unikając prostej aglomeracji punktów. 
-4. **LaTeX**: W obu przypadkach nie wymagano równań, więc kryterium jest neutralne. 
-
-Największą wadą notatki A jest jej skrajna skróconość, która ogranicza głębię analizy i omija wielu ważnych aspektów (np. omija w notatce A temat e-paragonu w kontekście gospodarczego, a w B jest rozwinięty). Dzięki temu notatka B lepiej spełnia cełę akademicką i praktyczną, dostarczając zarówno teorii, jak i konkretnych przykładów z życia. Dlatego wybór jest oczywisty.
+Notatka B jest znacznie dłuższa (67 500 znaków vs. 22 766 znaków), co spełnia kluczowy kryterium długości (60%). Jej treść jest znacznie bardziej szczegółowa i rozbudowana, np. w sekcjach: analizie RTB (dalsze wyjaśnienie ekosystemu, mechanizm synchronizacji ciasteczek), inżynierii społecznej (7 reguł z przykładami i anegdotami), czy przypadkami (np. wyciek w KNF). Notatka A, choć dobrze strukturyzowana, jest mniej rozszerzona, np. w części technicznej (mniej szczegółowa analiza DNS cookies lub mechanizm śledzenia pixelowym). Obie używają list, ale w notatce B one są bardziej zintegrowane z treścią, nie tworząc nadmiernego 'spamowania'. Format obu jest porównywalny, ale B ma większą głębię. Brak LaTeX w obu, więc kryterium techniczne nie ma wpływu. Dlatego wybór na B jest oczywisty ze względu na dominację długości i jakości opisów.

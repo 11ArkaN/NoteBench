@@ -4,9 +4,9 @@
 
 ```json
 {
-  "length": 54,
+  "length": 50,
   "quality": 90,
-  "formatting": 95,
+  "formatting": 100,
   "latex": 50,
   "listPenalty": 95,
   "overall": 0
@@ -15,4 +15,4 @@
 
 ## Uzasadnienie
 
-Długość: Notatka ma 13 121 tokenów, co jest dłużej niż średnia (~12 000), ale krótsza niż wymagana do 100 punktów. Użycie liniowej interpolacji między 50 a 100 punktami podaje wynik 54. Jakość: Notatka jest szczegółowa, zawiera przykłady i konteksty techniczne. Umożliwia to zrozumienie tematu bez wcześniejszej wiedzy, uzasadniając wysoką ocenę 90. Formatowanie: Poprawne użycie nagłówków markdown i czytelna struktura dokumentu. Brakuje wyróżnienia bold/italic, ale ocena jest wysoka i wynosi 95 punktów. Równania LaTeX: Brak potrzeby użycia równań LaTeX w notatce. Ocena jest więc neutralna i wynosi 50 punktów. Kara za listy: Notatka ma niewielka liczbę list, głównie tekst jest opisowy. Wysoka ocena 95 punktów wynika z tego.
+Długość: Notatka ma 13 121 tokenów, co jest niemal na granicy z średnią długością (~12 000 tokenów). Ponieważ nie osiąga 25 000 tokenów, otrzymuje 50 punktów. Jakość opisu: Notatka zawiera szczegółowe wyjaśnienia i przykłady, co ułatwia zrozumienie nawet dla osób bez wcześniejszej wiedzy. Dzięki temu nadaje jej 90 punktów. Formatowanie: Struktura jest jasna, z poprawnymi nagłówkami i sekcjami, więc otrzymuje maksymalną ocenę 100. Równania LaTeX: W treści nie ma potrzeby do stosowania równań matematycznych, więc przyznaje 50 punktów. Kara za listy: Listy są stosowane tylko w przypadkach koniecznych, np. w opisie elementów RTB, więc ocena wynosi 95 punktów.

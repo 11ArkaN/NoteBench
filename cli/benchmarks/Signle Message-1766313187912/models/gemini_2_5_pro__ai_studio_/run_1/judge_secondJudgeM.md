@@ -5,22 +5,14 @@
 ```json
 {
   "length": 60,
-  "quality": 85,
-  "formatting": 90,
+  "quality": 90,
+  "formatting": 100,
   "latex": 50,
-  "listPenalty": 60,
+  "listPenalty": 80,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Długość: Notatka ma 14 733 tokenów, co jest więcej niż średnia (~12 000), ale mniej niż bardzo długa (25 000+). Waga 60% sprawia, że ta ocena ma znaczenie w skali końcowej. Oceniam ją na 60 punktów.
-
-Jakość opisu: Treść jest szczegółowa i wyjaśnia koncepty z przykładami praktycznymi. Jest zrozumiała bez wcześniejszej wiedzy, co uzasadnia wysoką ocenę. Wartość i kompletność uzasadniają ocenę 85.
-
-Formatowanie Markdown: Poprawnie używane są nagłówki (##, ###), a struktura dokumentu jest czytelna. Istnieją jednak niektóre listy, które mogą nieco obniżyć ocenę. Oceniam na 90 punktów.
-
-Równania LaTeX: Temat nie wymaga równań matematycznych, więc ocena jest neutralna. Przyznaję 50 punktów zgodnie z kryteriami.
-
-Kara za listy: W notatce są kilka list, np. kroki w procesie RTB czy reguły socjotechniczne, które są zrozumiałe. Nie są jednak nadmiernie liczne, więc oceniam na 60 punktów.
+Notatka ma 14733 tokenów, co przekracza 12000 (kryterium średniej długości), ale jest mniejsza niż 25000. Otrzymuje 60 punktów. Notatka jest szczegółowa, wyjaśnia koncepty z przykładami i jest zrozumiała bez wcześniejszej wiedzy, więc 90 punktów. Poprawne użycie nagłówków ### i struktura dokumentu dają 100 punktów. Brak potrzeby równań matematycznych przynosi 50 punktów. Użycie list jest ograniczone i adekwatne, np. w krokach procesów, więc 80 punktów.

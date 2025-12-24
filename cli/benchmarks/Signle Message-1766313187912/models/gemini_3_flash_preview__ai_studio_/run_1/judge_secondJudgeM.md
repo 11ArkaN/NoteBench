@@ -4,9 +4,9 @@
 
 ```json
 {
-  "length": 44,
+  "length": 22,
   "quality": 95,
-  "formatting": 95,
+  "formatting": 70,
   "latex": 50,
   "listPenalty": 80,
   "overall": 0
@@ -15,4 +15,4 @@
 
 ## Uzasadnienie
 
-Długość notatki (6914 tokenów) leży między 3 a 12 tysiącami, więc podaję 44 punkty (średnia). Notatka jest szczegółowa z przykładami i wyjaśnieniami, co daje 95 punktów jakości. Formatowanie Markdown jest poprawne z hierarchicznymi nagłówkami, co warto 95 punktów. Brak równań matematycznych przynosi 50 punktów. Użycie list jest umiarkowane (np. 7 reguł), więc karę obniżam do 80 punktów.
+Notatka ma 6914 tokenów, co jest mniejszościowo niż średnia (~12 000 tokenów), więc otrzymuje niską ocenę w kategorii długości. Notatka jest bardzo szczegółowa, zawiera przykłady, analizy przypadków i wyjaśnienia, co pozwala zrozumieć tematy bez wiedzy wstępnej. Struktura z nagłówkami i sekcjami jest dobra, ale brakuje wyróżnienia tekstu (bold/italic), co obniża wynik. Nie ma równań matematycznych, więc standardowo przyznano 50 punktów. Użycie list jest umiarkowane i adekwatne, nie nadmiernie, więc wysoka ocena.

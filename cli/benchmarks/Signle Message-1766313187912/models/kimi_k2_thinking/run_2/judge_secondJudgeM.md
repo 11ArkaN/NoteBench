@@ -4,9 +4,9 @@
 
 ```json
 {
-  "length": 75,
-  "quality": 95,
-  "formatting": 90,
+  "length": 80,
+  "quality": 90,
+  "formatting": 95,
   "latex": 50,
   "listPenalty": 90,
   "overall": 0
@@ -15,4 +15,4 @@
 
 ## Uzasadnienie
 
-Notatka ma 18 271 tokenów, co jest znacznie dłuższa niż średnia (~12 000), ale krótsza niż bardzo obszerna (25 000+), więc uzyskuje wysoki wynik, choć nie pełne 100 punktów. Treść jest szczegółowa, wyjaśnia pojęcia od podstaw, zawiera przykłady i referencje do slajdów, co pozwala na zrozumienie bez wcześniejszej wiedzy. Poprawnie używane są nagłówki (##, ###), struktura dokumentu jest czytelna, a listy stosowane są tylko tam, gdzie jest to konieczne. Brak równań matematycznych, więc standardowe 50 punktów. Użycie list jest umiarkowane i adekwatne do treści, nie nadmiernie, więc niskie kara.
+Notatka ma długość 18 271 tokenów, co jest znacznie dłuższe niż średnia (~12 000), ale krótsze niż 25 000. Ocena 80 punktów za dość obszerną, choć nie pełną długość. Wszystkie pojęcia są wyjaśniane od podstaw, przykłady i analizy przypadków są szczegółowe, co zapewnia wysoką jakość. Ocena 90 punktów. Poprawne użycie nagłówków (##, ###), jasna struktura dokumentu, listy stosowane tylko tam, gdzie to konieczne. Ocena 95 punktów. Temat nie wymaga równań matematycznych, więc ocena neutralna 50 punktów. Niewielka liczba list, używanych tylko w przypadkach koniecznych (np. 6 zasady socjotechnicznych), co sprawia niewielką karę. Ocena 90 punktów.

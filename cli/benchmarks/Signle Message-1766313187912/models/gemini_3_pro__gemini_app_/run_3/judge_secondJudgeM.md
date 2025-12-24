@@ -5,14 +5,14 @@
 ```json
 {
   "length": 29,
-  "quality": 90,
-  "formatting": 90,
+  "quality": 85,
+  "formatting": 60,
   "latex": 50,
-  "listPenalty": 100,
+  "listPenalty": 20,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Długość: Notatka ma 8244 tokenów, co jest niższe niż 12 000, więc otrzymuje niższy wynik w proporcji między 3 000 a 12 000 tokenów. Jakość opisu: Notatka jest szczegółowa, wyjaśnia pojęcia w pełni i zawiera przykłady, co sprawia, że jest zrozumiała nawet dla osób bez wcześniejszych wiedzy. Formatowanie Markdown: Poprawnie użyte są nagłówki, ale niewielka ilość podkreślenia (bold, italic) obniża wynik. Równania LaTeX: Brak potrzeby równań matematycznych, więc neutralna ocena 50. Kara za listy: Notatka unikła zbędnych list, korzystając z opisowego tekstu, co daje wysoki wynik.
+Notatka zawiera 8244 tokenów, co jest mniej niż 12 000, więc otrzymuje niższy wynik za długość. Treść jest szczegółowa z przykładami i wyjaśnieniami, co daje wysoki wynik w kategorii jakości. Poprawne użycie nagłówków markdownowych, ale brak podkreślenia tekstu obniża wynik do 60 punktów. Brak równań matematycznych przynosi neutralne 50 punktów. Wielokrotnie użyte listy zamiast opisu spowodowało wysoką karę, wynikającą w 20 punktów.

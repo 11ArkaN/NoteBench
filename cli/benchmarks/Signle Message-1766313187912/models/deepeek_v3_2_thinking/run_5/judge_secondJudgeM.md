@@ -5,14 +5,14 @@
 ```json
 {
   "length": 50,
-  "quality": 100,
-  "formatting": 100,
+  "quality": 95,
+  "formatting": 90,
   "latex": 50,
-  "listPenalty": 100,
+  "listPenalty": 80,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Notatka ma długość około 12 600 tokenów, co jest blisko średniej (~12 000), więc uzyskuje 50 punktów. Jakość jest wysoka ze względu na szczegółowe wyjaśnienia, przykłady i kontekst, co pozwala zrozumieć treść bez wcześniejszej wiedzy, więc 100 punktów. Poprawne użycie nagłówków (##) i formatowania tekstu (np. kursywa) oraz czytelna struktura dokumentu dają 100 punktów. Nie ma w treści żadnych równań matematycznych, więc ocena latex jest neutralna i wynosi 50 punktów. Niewielka liczba list (prawie ich brak) i preferencja tekstu opisowego przyczynia się do maksymalnej oceny 100 w tej kategorii.
+Notatka ma 12636 tokenów, co jest zaledwie ponad 12000 tokenów, więc otrzymuje 50 punktów. Wymagana jest większa długość dla maksymalnej oceny, np. ponad 25000 tokenów. Notatka jest bardzo szczegółowa, zawiera rozbudowane wyjaśnienia i przykłady, co pozwala zrozumieć treść bez wcześniejszej wiedzy. Dlatego ocena jakości jest wysoka, 95 punktów. Użycie nagłówków w markdown jest poprawne, choć niektóre zawierają nadmiernie bold, co może być niepotrzebne. Struktura dokumentu jest jednak czytelna, dlatego 90 punktów. W treści nie ma potrzeby użycia równań matematycznych, więc standardowo otrzymuje 50 punktów. Kryterium dotyczy oceny poprawnej składni LaTeX, ale w tym przypadku nie ma takich potrzeb. Notatka zawiera kilka list, takie jak 7 reguł socjotechnicznych, które są niezbędne do prezentacji. Ponieważ lista nie jest nadmierna, kara wynosi 80 punktów.

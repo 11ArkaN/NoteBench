@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 40,
-  "quality": 90,
-  "formatting": 85,
+  "length": 49,
+  "quality": 95,
+  "formatting": 95,
   "latex": 50,
-  "listPenalty": 95,
+  "listPenalty": 70,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Notatka ma 9516 tokenów, co jest poniżej 12 000, więc otrzymuje 40 punktów. Treść jest rozbudowana, ale kryterium długości jest kluczowe. Wysoka jakość opisu – wyjaśnienia są szczegółowe, z przykładami i odniesieniami, umożliwiające zrozumienie bez wcześniejszej wiedzy technicznej. Poprawne użycie nagłówków markdown, ale niektóre elementy (obrazy) nie są standardowe, więc ocena wynosi 85 punktów. Nie ma potrzeby użycia równań matematycznych, więc neutralne 50 punktów. Niewielka liczba list, używanych tylko tam, gdzie jest to konieczne, co daje wysoką ocenę 95 punktów.
+Długość: Notatka ma 9516 tokenów, co jest blisko średniej długości (~12 000), ale mniejsza – uzasadniam 49 punktów. Jakość: Wysoka – pojęcia są szczegółowo wyjaśniane, z przykładami i dostępne dla osób bez wcześniejszej wiedzy, 95 punktów. Formatowanie: Poprawne użycie nagłówków (##, ###), jasna struktura dokumentu i brak błędów w markdown – 95 punktów. Równania: Temat nie wymaga równań matematycznych, więc neutralna ocena 50. Listy: Istnieją kilka list (np. 7 reguł Cialdini, typy użytkowników), ale są one konieczne – penalizacja na poziomie 70 punktów.

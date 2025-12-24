@@ -5,14 +5,22 @@
 ```json
 {
   "length": 21,
-  "quality": 65,
+  "quality": 85,
   "formatting": 90,
   "latex": 50,
-  "listPenalty": 30,
+  "listPenalty": 95,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Długość notatki wynosi 6752 tokenów, co jest znacznie krótsza niż 12 000 tokenów, uzyskujące 50 punktów, więc otrzymuje niską ocenę 21 punktu. Jakość opisu jest dość dobra, ale niektóre sekcje mogą brakować głębszej analizy, dlatego wynosi 65 punktów. Formatowanie w markdown jest poprawne z odpowiednimi nagłówkami, co dało 90 punktów. Brak potrzeby użycia równań matematycznych przyniosło standardowe 50 punktów. Występują listy, które zastępują opisowy tekst, co spowodowało niską ocenę 30 punktów w kategorii karzy za listy.
+Długość: Notatka ma 6752 tokenów, co leży między 3 000 a 12 000 tokenów. Według kryteriów, w tym zakresie punkty są obliczane proporcjonalnie, co dało wynik 21 punktów. Niska długość obniża ocenę.
+
+Jakość opisu: Notatka zawiera szczegółowe wyjaśnienia, jest zrozumiała dla osób bez wcześniejszej wiedzy i wykorzystuje transkrypcje oraz wizualizacje. Zawartość jest rozbudowana, co pozwala na wysoki wynik 85 punktów.
+
+Formatowanie: Poprawnie używane są nagłówki (##, ###), struktura dokumentu jest jasna i logiczna. Obecność placeholderów obrazów nie wpływa na ocenę, więc 90 punktów.
+
+Równania LaTeX: W notatce nie występują żadne równania matematyczne, więc przypisano neutralne 50 punktów.
+
+Kara za listy: Notatka zawiera tylko jedną krótką listę (reguły socjotechniczne), która jest konieczna. Niewielka liczba list nie obniża znacząco oceny, dlatego wynik jest 95 punktów.

@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 79,
-  "quality": 85,
-  "formatting": 75,
+  "length": 50,
+  "quality": 90,
+  "formatting": 90,
   "latex": 50,
-  "listPenalty": 25,
+  "listPenalty": 70,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Długość notatki wynosi 19459 tokenów, co leży między 12 000 a 25 000 tokenów, więc otrzymuje 79 punktów. Jakość opisu jest wysoka ze względu na szczegółowe wyjaśnienia i przykłady, co pozwala na zrozumienie nawet bez wcześniejszej wiedzy, więc 85 punktów. Formatowanie w Markdown jest poprawne ze względu na poprawne użycie nagłówków, ale brakuje wyróżnienia bold/italic, więc 75 punkty. Równania LaTeX nie są wymagane, więc standardowe 50 punktów. Wielu list i tabel spowodowało wysoką karę, dlatego 25 punkty w tym kryterium.
+Notatka ma 19459 tokenów, co jest więcej niż średnia (~12000), ale mniej niż 25000. Zgodnie z kryteriami, otrzymuje 50 punktów za długość. Notatka jest bardzo szczegółowa, zawiera wyjaśnienia, przykłady i kontekst, co pozwala zrozumieć materiał bez wcześniejszej wiedzy. Dlatego przyznano 90 punktów za jakość opisu. Poprawnie używane są nagłówki markdown (##, ###), a struktura dokumentu jest czytelna. Dlatego 90 punktów za formatowanie. Nie ma istotnych równań matematycznych w treści, więc neutralne 50 punktów za latex. Nie ma nadmiernej liczby list, one są stosowane tylko tam, gdzie jest to konieczne, więc 70 punktów za karnę za listy.

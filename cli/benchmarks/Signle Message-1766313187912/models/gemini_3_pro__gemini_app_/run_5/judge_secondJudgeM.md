@@ -4,23 +4,15 @@
 
 ```json
 {
-  "length": 0,
+  "length": 17,
   "quality": 85,
-  "formatting": 90,
+  "formatting": 95,
   "latex": 50,
-  "listPenalty": 95,
+  "listPenalty": 85,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Notatka zawiera 6064 tokenów, co jest mniej niż 12 000 tokenów uznanych za średnią długość według kryteriów, więc otrzymuje 0 punktów. Ta długość jest jednak większa od 3 000 tokenów, ale nie spełnia wymogu 'średniej'.
-
-Treść jest szczegółowa, z przykładami z praktyki (np. wypadki bankowe) i wyjaśnieniami technicznymi, co ułatwia zrozumienie nawet dla osób bez wcześniejszej wiedzy. Ocena jakości jest wysoka (85 punktów).
-
-Formatowanie w markdown jest poprawne, z odpowiednimi poziomami nagłówków (##, ###) i czytelną strukturą dokumentu. Użycie list i innych elementów formatujących jest adekwatne, co daje 90 punktów.
-
-Nie ma w notatce żadnych równań matematycznych, a ich użycie nie jest konieczne dla tematu, więc ocena LaTeX jest neutralna i wynosi 50 punktów.
-
-Listy są używane tylko w przypadkach koniecznych (np. wyróżnienie typów ataków), bez nadmiernego ich zastosowania. Dlatego kara za listy jest niska i ocena wynosi 95 punktów.
+Ocena długości notatki wynosi 17 punktów, ponieważ ma 6064 tokenów, co jest mniejszościowo niż 12 000 tokenów (kryterium średniej długości). Waga tej kategorii jest największa, więc to znacząco obniża całkowitą ocenę. Ocena jakości treści wynosi 85 punktów, ponieważ notatka jest szczegółowa, zawiera wyjaśnienia, przykłady i analizy, co pozwala zrozumieć materiał bez wcześniejszej wiedzy. Dołączono również odniesienia do wizualnych elementów, co dodaje wartości. Ocena formatowania wynosi 95 punktów, ponieważ poprawnie wykorzystano markdown z nagłówkami (##, ###) i odpowiednimi podziałami, zapewniając czytelność. Brak błędów w składni, co jest ważne. Ocena równań LaTeX wynosi 50 punktów, ponieważ w treści nie wymagano użycia równań matematycznych. Według kryteriów, w takim przypadku ocena jest ustawiana na 50 punktów. Ocena kary za listy wynosi 85 punktów, ponieważ użycie list jest umiarkowane i adekwatne do kontekstu (np. w przypadku reguł lub typów użytkowników). Nie ma tu nadmiernego zastosowania list zamiast opisów.

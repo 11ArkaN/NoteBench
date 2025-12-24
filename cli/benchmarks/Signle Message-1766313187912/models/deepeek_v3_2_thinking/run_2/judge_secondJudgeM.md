@@ -4,15 +4,15 @@
 
 ```json
 {
-  "length": 60,
-  "quality": 85,
+  "length": 50,
+  "quality": 90,
   "formatting": 100,
   "latex": 50,
-  "listPenalty": 70,
+  "listPenalty": 95,
   "overall": 0
 }
 ```
 
 ## Uzasadnienie
 
-Notatka ma 13467 tokenów, co przekracza średnią (~12000), ale jest mniejsza niż bardzo długa (25000+), więc otrzymuje 60 punktów. Notatka jest szczegółowa, wyjaśnia pojęcia bez wiedzy wcześniejszej i obejmuje wszystkie tematy, więc 85 punktów. Poprawne użycie nagłówków markdown i czytelna struktura dokumentu, więc 100 punktów. Brak potrzeby równań matematycznych, więc neutralne 50 punktów. Użycie list jest umiarkowane i adekwatne do opisu tematów, więc penalty jest niskie, 70 punktów.
+Notatka ma 13467 tokenów, co jest większa niż średnia długość (~12000 tokenów), ale mniejsza niż 25 000 tokenów wymaganych do uzyskania 100 punktów. Zgodnie z kryteriami, przyznaje się 50 punktów. Treść jest szczegółowa, z wyjaśnieniami i przykładami (np. analiza sieci Twitter, mechanizm RTB), co pozwala na zrozumienie nawet bez wcześniejszej wiedzy. Ocena 90 punktów. Poprawnie zastosowane są nagłówki markdown (##, ###), struktura dokumentu jest czytelna i spójna. Brak błędów formatowania, więc ocena 100 punktów. W notatce nie występują żadne równania matematyczne, więc według kryteriów przyznaje się neutralną ocenę 50 punktów. Użycie list jest ograniczone do koniecznych przypadków (np. kroki w procesie RTB), więc niewielka kara. Ocena 95 punktów.
