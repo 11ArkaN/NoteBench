@@ -1,0 +1,5 @@
+{
+  "generationPrompt": "REPLACE_WITH_YOUR_GENERATION_PROMPT.",
+  "individualJudgePrompt": "REPLACE_WITH_YOUR_INDIVIDUAL_JUDGE_PROMPT. Include the placeholders {TOKEN_COUNT} and {NOTE_CONTENT}.",
+  "pairwiseJudgePrompt": "REPLACE_WITH_YOUR_PAIRWISE_JUDGE_PROMPT. Include the placeholders {MODEL_A}, {LENGTH_A}, {CONTENT_A}, {MODEL_B}, {LENGTH_B}, and {CONTENT_B}."
+}

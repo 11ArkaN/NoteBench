@@ -1,7 +1,7 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import type { BenchmarkResult, ModelResult, RunResult, PairwiseComparison } from './types.js';
-import { GENERATION_PROMPT } from './prompts.js';
+import { getGenerationPrompt } from './prompts.js';
 
 const BENCHMARKS_DIR = path.join(process.cwd(), 'benchmarks');
 
@@ -12,22 +12,21 @@ export async function ensureBenchmarksDir(): Promise<void> {
 export async function createBenchmark(name: string): Promise<string> {
     const benchmarkId = `${name}-${Date.now()}`;
     const benchmarkDir = path.join(BENCHMARKS_DIR, benchmarkId);
+    const generationPrompt = getGenerationPrompt();
 
     await fs.mkdir(benchmarkDir, { recursive: true });
     await fs.mkdir(path.join(benchmarkDir, 'models'), { recursive: true });
 
-    // Save generation prompt
     await fs.writeFile(
         path.join(benchmarkDir, 'generation_prompt.md'),
-        `# Prompt użyty do generowania notatek\n\n${GENERATION_PROMPT}`
+        `# Prompt used to generate notes\n\n${generationPrompt}`
     );
 
-    // Create initial benchmark file
     const benchmark: BenchmarkResult = {
         benchmarkId,
         benchmarkName: name,
         createdAt: new Date().toISOString(),
-        generationPrompt: GENERATION_PROMPT,
+        generationPrompt,
         models: []
     };
 
@@ -67,14 +66,12 @@ export async function addModelRun(
 ): Promise<void> {
     const benchmark = await loadBenchmark(benchmarkId);
 
-    // Find or create model entry
     let model = benchmark.models.find(m => m.modelName === modelName);
     if (!model) {
         model = { modelName, runs: [] };
         benchmark.models.push(model);
     }
 
-    // Create run
     const run: RunResult = {
         runNumber,
         tokenCount,
@@ -83,7 +80,6 @@ export async function addModelRun(
         output
     };
 
-    // Replace if exists, otherwise add
     const existingIndex = model.runs.findIndex(r => r.runNumber === runNumber);
     if (existingIndex >= 0) {
         model.runs[existingIndex] = run;
@@ -91,10 +87,8 @@ export async function addModelRun(
         model.runs.push(run);
     }
 
-    // Sort runs by number
     model.runs.sort((a, b) => a.runNumber - b.runNumber);
 
-    // Save output to markdown file
     const modelDir = path.join(BENCHMARKS_DIR, benchmarkId, 'models', sanitizeName(modelName));
     const runDir = path.join(modelDir, `run_${runNumber}`);
     await fs.mkdir(runDir, { recursive: true });
@@ -125,7 +119,6 @@ export async function saveJudgeResult(
     if (!run.judges) run.judges = {};
     run.judges[judgeType] = result;
 
-    // Save to markdown file
     const runDir = path.join(
         BENCHMARKS_DIR,
         benchmarkId,
@@ -135,7 +128,7 @@ export async function saveJudgeResult(
     );
 
     const judgeName = judgeType === 'mimo' ? 'Xiaomi MiMo-V2-Flash' : 'Nvidia Nemotron 3 Nano 30B';
-    const content = `# Ocena: ${judgeName}\n\n## Wyniki\n\n\`\`\`json\n${JSON.stringify(result.scores, null, 2)}\n\`\`\`\n\n## Uzasadnienie\n\n${result.reasoning}`;
+    const content = `# Evaluation: ${judgeName}\n\n## Scores\n\n\`\`\`json\n${JSON.stringify(result.scores, null, 2)}\n\`\`\`\n\n## Reasoning\n\n${result.reasoning}`;
 
     await fs.writeFile(path.join(runDir, `judge_${judgeType}.md`), content);
 
@@ -148,7 +141,7 @@ export async function exportForWebsite(benchmarkId: string): Promise<string> {
     await fs.mkdir(exportDir, { recursive: true });
 
     const exportPath = path.join(exportDir, `${benchmarkId}.json`);
-    await fs.writeFile(exportPath, JSON.stringify(benchmark, null, 2));
+    await fs.writeFile(exportPath, JSON.stringify(buildWebsiteExport(benchmark), null, 2));
 
     return exportPath;
 }
@@ -162,7 +155,6 @@ export async function getModelOutputs(benchmarkId: string): Promise<Map<string, 
     const outputs = new Map<string, string>();
 
     for (const model of benchmark.models) {
-        // Get the best run (highest token count) for comparative analysis
         if (model.runs.length > 0) {
             const bestRun = model.runs.reduce((best, run) =>
                 run.tokenCount > best.tokenCount ? run : best
@@ -180,26 +172,21 @@ export async function savePairwiseResult(
 ): Promise<void> {
     const benchmark = await loadBenchmark(benchmarkId);
 
-    // Initialize pairwiseComparisons array if not exists
     if (!benchmark.pairwiseComparisons) {
         benchmark.pairwiseComparisons = [];
     }
 
-    // Check if this comparison already exists (avoid duplicates)
     const existingIndex = benchmark.pairwiseComparisons.findIndex(
         c => (c.modelA === comparison.modelA && c.modelB === comparison.modelB) ||
             (c.modelA === comparison.modelB && c.modelB === comparison.modelA)
     );
 
     if (existingIndex >= 0) {
-        // Update existing comparison
         benchmark.pairwiseComparisons[existingIndex] = comparison;
     } else {
-        // Add new comparison
         benchmark.pairwiseComparisons.push(comparison);
     }
 
-    // Save to markdown file for debugging
     const pairwiseDir = path.join(BENCHMARKS_DIR, benchmarkId, 'pairwise');
     await fs.mkdir(pairwiseDir, { recursive: true });
 
@@ -226,4 +213,35 @@ ${comparison.secondJudgeMReasoning || 'N/A'}
     );
 
     await saveBenchmark(benchmark);
+}
+
+function buildWebsiteExport(benchmark: BenchmarkResult): BenchmarkResult {
+    return {
+        benchmarkId: benchmark.benchmarkId,
+        benchmarkName: benchmark.benchmarkName,
+        createdAt: benchmark.createdAt,
+        models: benchmark.models.map(model => ({
+            modelName: model.modelName,
+            runs: model.runs.map(run => ({
+                runNumber: run.runNumber,
+                tokenCount: run.tokenCount,
+                wordCount: run.wordCount,
+                characterCount: run.characterCount,
+                output: '',
+                averageScores: run.averageScores
+            })),
+            averageTokenCount: model.averageTokenCount,
+            averageWordCount: model.averageWordCount,
+            averageCharacterCount: model.averageCharacterCount,
+            finalScores: model.finalScores,
+            comparativeRanking: model.comparativeRanking
+        })),
+        comparativeAnalysis: benchmark.comparativeAnalysis,
+        pairwiseComparisons: benchmark.pairwiseComparisons?.map(comparison => ({
+            modelA: comparison.modelA,
+            modelB: comparison.modelB,
+            mimoWinner: comparison.mimoWinner,
+            secondJudgeMWinner: comparison.secondJudgeMWinner
+        }))
+    };
 }

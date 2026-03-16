@@ -18,10 +18,10 @@ import { runJudges } from './judges/runner.js';
 const RUNS_PER_MODEL = 5;
 
 async function main() {
-    console.log(chalk.bold.magenta('\n╔════════════════════════════════════════╗'));
-    console.log(chalk.bold.magenta('║         📚 NoteBench CLI v1.0          ║'));
-    console.log(chalk.bold.magenta('║   AI Lecture Notes Benchmarking Tool   ║'));
-    console.log(chalk.bold.magenta('╚════════════════════════════════════════╝\n'));
+    console.log(chalk.bold.magenta('\n+----------------------------------------+'));
+    console.log(chalk.bold.magenta('|         NoteBench CLI v1.0            |'));
+    console.log(chalk.bold.magenta('|   AI Lecture Notes Benchmarking Tool  |'));
+    console.log(chalk.bold.magenta('+----------------------------------------+\n'));
 
     await ensureBenchmarksDir();
 
@@ -32,12 +32,12 @@ async function main() {
                 name: 'action',
                 message: 'What would you like to do?',
                 choices: [
-                    { name: '📁 Create new benchmark', value: 'create' },
-                    { name: '➕ Add model output', value: 'add' },
-                    { name: '⚖️  Run judges', value: 'judge' },
-                    { name: '📤 Export for website', value: 'export' },
-                    { name: '📊 View benchmark status', value: 'status' },
-                    { name: '🚪 Exit', value: 'exit' }
+                    { name: 'Create new benchmark', value: 'create' },
+                    { name: 'Add model output', value: 'add' },
+                    { name: 'Run judges', value: 'judge' },
+                    { name: 'Export public website summary', value: 'export' },
+                    { name: 'View benchmark status', value: 'status' },
+                    { name: 'Exit', value: 'exit' }
                 ]
             }
         ]);
@@ -60,11 +60,11 @@ async function main() {
                     await handleStatus();
                     break;
                 case 'exit':
-                    console.log(chalk.gray('\nGoodbye! 👋\n'));
+                    console.log(chalk.gray('\nGoodbye.\n'));
                     process.exit(0);
             }
         } catch (error: any) {
-            console.log(chalk.red(`\n❌ Error: ${error.message}\n`));
+            console.log(chalk.red(`\nError: ${error.message}\n`));
         }
     }
 }
@@ -88,7 +88,7 @@ async function handleAddModel() {
     const benchmarks = await listBenchmarks();
 
     if (benchmarks.length === 0) {
-        console.log(chalk.yellow('\n⚠️  No benchmarks found. Create one first.\n'));
+        console.log(chalk.yellow('\nNo benchmarks found. Create one first.\n'));
         return;
     }
 
@@ -105,16 +105,16 @@ async function handleAddModel() {
         {
             type: 'input',
             name: 'modelName',
-            message: 'Enter model name (e.g., GPT-4, Claude-3, Gemini):',
+            message: 'Enter model name (e.g. GPT-4, Claude-3, Gemini):',
             validate: (input: string) => input.trim().length > 0 || 'Model name is required'
         }
     ]);
 
-    console.log(chalk.cyan(`\n📝 You will now enter ${RUNS_PER_MODEL} outputs for ${modelName}.`));
+    console.log(chalk.cyan(`\nYou will now enter ${RUNS_PER_MODEL} outputs for ${modelName}.`));
     console.log(chalk.gray('Paste each output, then press Enter twice to finish.\n'));
 
     for (let run = 1; run <= RUNS_PER_MODEL; run++) {
-        console.log(chalk.bold(`\n── Run ${run}/${RUNS_PER_MODEL} ──`));
+        console.log(chalk.bold(`\n-- Run ${run}/${RUNS_PER_MODEL} --`));
 
         const { output } = await inquirer.prompt([
             {
@@ -126,11 +126,10 @@ async function handleAddModel() {
         ]);
 
         if (!output || output.trim().length === 0) {
-            console.log(chalk.yellow(`⚠️  Empty output for run ${run}, skipping...`));
+            console.log(chalk.yellow(`Skipping empty output for run ${run}.`));
             continue;
         }
 
-        // Count tokens and words
         const tokens = encode(output);
         const tokenCount = tokens.length;
         const wordCount = output.split(/\s+/).filter((w: string) => w.length > 0).length;
@@ -138,17 +137,19 @@ async function handleAddModel() {
 
         const spinner = ora(`Saving run ${run}...`).start();
         await addModelRun(benchmarkId, modelName.trim(), run, output, tokenCount, wordCount, characterCount);
-        spinner.succeed(`Run ${run} saved: ${chalk.green(tokenCount.toLocaleString())} tokens, ${chalk.green(wordCount.toLocaleString())} words`);
+        spinner.succeed(
+            `Run ${run} saved: ${chalk.green(tokenCount.toLocaleString())} tokens, ${chalk.green(wordCount.toLocaleString())} words`
+        );
     }
 
-    console.log(chalk.green(`\n✓ All ${RUNS_PER_MODEL} runs added for ${modelName}\n`));
+    console.log(chalk.green(`\nAll ${RUNS_PER_MODEL} runs added for ${modelName}.\n`));
 }
 
 async function handleJudge() {
     const benchmarks = await listBenchmarks();
 
     if (benchmarks.length === 0) {
-        console.log(chalk.yellow('\n⚠️  No benchmarks found. Create one first.\n'));
+        console.log(chalk.yellow('\nNo benchmarks found. Create one first.\n'));
         return;
     }
 
@@ -161,12 +162,10 @@ async function handleJudge() {
         }
     ]);
 
-    // Check API keys
     if (!process.env.OPENROUTER_API_KEY) {
-        console.log(chalk.yellow('\n⚠️  OPENROUTER_API_KEY not set. Both judges (MiMo + Gemini) will fail.\n'));
+        console.log(chalk.yellow('\nOPENROUTER_API_KEY is not set. Judge calls will fail.\n'));
     }
 
-    // Judge options
     const { judgeMode } = await inquirer.prompt([
         {
             type: 'list',
@@ -175,7 +174,7 @@ async function handleJudge() {
             choices: [
                 { name: 'Judge pending only (default)', value: 'pending' },
                 { name: 'Rerun specific model', value: 'model' },
-                { name: 'Rerun EVERYTHING (clear full cache)', value: 'all' }
+                { name: 'Rerun everything (clear full cache)', value: 'all' }
             ]
         }
     ]);
@@ -188,7 +187,7 @@ async function handleJudge() {
             {
                 type: 'confirm',
                 name: 'confirm',
-                message: 'This will re-run ALL judgments for ALL models. Continue?',
+                message: 'This will rerun all judgments for all models. Continue?',
                 default: false
             }
         ]);
@@ -200,7 +199,7 @@ async function handleJudge() {
             {
                 type: 'list',
                 name: 'model',
-                message: 'Select model to re-run:',
+                message: 'Select model to rerun:',
                 choices: benchmark.models.map(m => m.modelName)
             }
         ]);
@@ -214,7 +213,7 @@ async function handleExport() {
     const benchmarks = await listBenchmarks();
 
     if (benchmarks.length === 0) {
-        console.log(chalk.yellow('\n⚠️  No benchmarks found.\n'));
+        console.log(chalk.yellow('\nNo benchmarks found.\n'));
         return;
     }
 
@@ -227,17 +226,18 @@ async function handleExport() {
         }
     ]);
 
-    const spinner = ora('Exporting...').start();
+    const spinner = ora('Exporting sanitized summary...').start();
     const exportPath = await exportForWebsite(benchmarkId);
     spinner.succeed(`Exported to: ${chalk.cyan(exportPath)}`);
-    console.log(chalk.gray(`Copy this file to web/public/data/ to display on website.\n`));
+    console.log(chalk.gray('This export excludes prompt text, raw outputs, and judge reasoning.'));
+    console.log(chalk.gray('Copy this file to web/public/data/ to display on the website.\n'));
 }
 
 async function handleStatus() {
     const benchmarks = await listBenchmarks();
 
     if (benchmarks.length === 0) {
-        console.log(chalk.yellow('\n⚠️  No benchmarks found.\n'));
+        console.log(chalk.yellow('\nNo benchmarks found.\n'));
         return;
     }
 
@@ -252,15 +252,15 @@ async function handleStatus() {
 
     const benchmark = await loadBenchmark(benchmarkId);
 
-    console.log(chalk.cyan(`\n📊 Benchmark: ${benchmark.benchmarkName}`));
+    console.log(chalk.cyan(`\nBenchmark: ${benchmark.benchmarkName}`));
     console.log(chalk.gray(`Created: ${benchmark.createdAt}`));
     console.log(chalk.gray(`Models: ${benchmark.models.length}`));
 
     if (benchmark.models.length > 0) {
-        console.log('\n' + '─'.repeat(50));
+        console.log('\n' + '-'.repeat(50));
         for (const model of benchmark.models) {
             const runsJudged = model.runs.filter(r => r.judges?.mimo && r.judges?.secondJudgeM).length;
-            const status = runsJudged === model.runs.length ? chalk.green('✓') : chalk.yellow('⏳');
+            const status = runsJudged === model.runs.length ? chalk.green('OK') : chalk.yellow('...');
             console.log(
                 status,
                 chalk.white(model.modelName.padEnd(20)),
@@ -268,7 +268,7 @@ async function handleStatus() {
                 chalk.gray(`Judged: ${runsJudged}/${model.runs.length}`)
             );
         }
-        console.log('─'.repeat(50));
+        console.log('-'.repeat(50));
     }
 
     console.log('');

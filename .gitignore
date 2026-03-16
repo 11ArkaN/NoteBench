@@ -10,10 +10,14 @@ coverage/
 web/.next/
 web/out/
 web/next-env.d.ts
+web/public/data/*.json
+viewer/public/data/*.json
 
 # Production/Build (cli)
 cli/dist/
 cli/exports/
+cli/benchmarks/
+cli/prompt-config.local.json
 **/build/
 
 # IDE/Editor

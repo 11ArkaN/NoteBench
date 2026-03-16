@@ -1,61 +1,46 @@
 # NoteBench
 
-AI Model Benchmarking for Lecture Note Generation
+NoteBench is a monorepo for benchmarking long-form AI note generation and publishing summary results on the web.
 
-## Project Structure
+## Workspaces
 
-This is an **npm workspaces monorepo** containing:
+- `cli/` runs local benchmarks and judge workflows.
+- `web/` renders a public-facing summary site from sanitized JSON exports.
+- `viewer/` is a local full-results viewer for private inspection.
 
-- **`cli/`** - Command-line tool for running benchmarks
-- **`web/`** - Next.js website for visualizing results
-
-## Quick Start
-
-### First Time Setup
+## Setup
 
 ```bash
-# Install all dependencies for both projects
 npm install
 ```
 
-### Development
+For CLI judging, create a local prompt file before running judges:
 
 ```bash
-# Run web app only (default)
+cd cli
+copy prompt-config.example.json prompt-config.local.json
+```
+
+`prompt-config.local.json` is ignored by git. Keep proprietary prompts and benchmark artifacts local.
+
+## Development
+
+```bash
 npm run dev
-
-# Run CLI tool
 npm run dev:cli
-
-# Run both simultaneously
 npm run dev:all
 ```
 
-### Building
+## Build
 
 ```bash
-# Build both projects
 npm run build
-
-# Build CLI only
 npm run build:cli
-
-# Build web only
 npm run build:web
 ```
 
-## Working with Individual Projects
+## Release Hygiene
 
-You can still work with each project individually:
-
-```bash
-# CLI commands
-cd cli
-npm run dev
-npm run build
-
-# Web commands
-cd web
-npm run dev
-npm run build
-```
+- Generated benchmark data in `cli/benchmarks/` is ignored and should not be committed.
+- Public web data under `web/public/data/` and local viewer data under `viewer/public/data/` are ignored by default.
+- The CLI's website export is summary-only and strips prompt text, raw model outputs, and judge reasoning.

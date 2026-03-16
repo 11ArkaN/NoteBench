@@ -40,7 +40,7 @@ export interface BenchmarkResult {
     benchmarkId: string;
     benchmarkName: string;
     createdAt: string;
-    generationPrompt: string;
+    generationPrompt?: string;
     models: ModelResult[];
     comparativeAnalysis?: string;
 }
