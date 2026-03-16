@@ -10,7 +10,6 @@ coverage/
 web/.next/
 web/out/
 web/next-env.d.ts
-web/public/data/*.json
 viewer/public/data/*.json
 
 # Production/Build (cli)

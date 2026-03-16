@@ -1,0 +1,2202 @@
+{
+  "benchmarkId": "Signle Message-1766313187912",
+  "benchmarkName": "Signle Message",
+  "createdAt": "2025-12-21T10:33:07.918Z",
+  "models": [
+    {
+      "modelName": "Gemini 2.5 Pro (Ai Studio)",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 14733,
+          "wordCount": 5361,
+          "characterCount": 41277,
+          "output": "",
+          "averageScores": {
+            "length": 60,
+            "quality": 92.5,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 80,
+            "overall": 69.625
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 13349,
+          "wordCount": 4962,
+          "characterCount": 37918,
+          "output": "",
+          "averageScores": {
+            "length": 62.5,
+            "quality": 92.5,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 50,
+            "overall": 67.875
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 15562,
+          "wordCount": 5601,
+          "characterCount": 43603,
+          "output": "",
+          "averageScores": {
+            "length": 77.5,
+            "quality": 95,
+            "formatting": 87.5,
+            "latex": 50,
+            "listPenalty": 80,
+            "overall": 80
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 16719,
+          "wordCount": 6166,
+          "characterCount": 47065,
+          "output": "",
+          "averageScores": {
+            "length": 71.5,
+            "quality": 92.5,
+            "formatting": 87.5,
+            "latex": 50,
+            "listPenalty": 55,
+            "overall": 73.525
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 16335,
+          "wordCount": 5957,
+          "characterCount": 45691,
+          "output": "",
+          "averageScores": {
+            "length": 76,
+            "quality": 95,
+            "formatting": 87.5,
+            "latex": 50,
+            "listPenalty": 67.5,
+            "overall": 77.85
+          }
+        }
+      ],
+      "averageTokenCount": 15339.6,
+      "averageWordCount": 5609.4,
+      "averageCharacterCount": 43110.8,
+      "finalScores": {
+        "length": 69.5,
+        "quality": 93.5,
+        "formatting": 89,
+        "latex": 50,
+        "listPenalty": 66.5,
+        "overall": 73.775
+      },
+      "comparativeRanking": 5
+    },
+    {
+      "modelName": "Gemini 3 Pro Preview (Ai Studio)",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 8632,
+          "wordCount": 3197,
+          "characterCount": 23944,
+          "output": "",
+          "averageScores": {
+            "length": 46.5,
+            "quality": 92.5,
+            "formatting": 95,
+            "latex": 50,
+            "listPenalty": 52.5,
+            "overall": 59.025
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 9685,
+          "wordCount": 3496,
+          "characterCount": 26852,
+          "output": "",
+          "averageScores": {
+            "length": 50.5,
+            "quality": 95,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 57.5,
+            "overall": 61.8
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 8694,
+          "wordCount": 3160,
+          "characterCount": 23714,
+          "output": "",
+          "averageScores": {
+            "length": 38.5,
+            "quality": 92.5,
+            "formatting": 95,
+            "latex": 50,
+            "listPenalty": 85,
+            "overall": 57.474999999999994
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 8697,
+          "wordCount": 3163,
+          "characterCount": 24144,
+          "output": "",
+          "averageScores": {
+            "length": 37.5,
+            "quality": 87.5,
+            "formatting": 87.5,
+            "latex": 50,
+            "listPenalty": 45,
+            "overall": 51.375
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 9516,
+          "wordCount": 3336,
+          "characterCount": 25687,
+          "output": "",
+          "averageScores": {
+            "length": 56,
+            "quality": 95,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 45,
+            "overall": 64.1
+          }
+        }
+      ],
+      "averageTokenCount": 9044.8,
+      "averageWordCount": 3270.4,
+      "averageCharacterCount": 24868.2,
+      "finalScores": {
+        "length": 45.8,
+        "quality": 92.5,
+        "formatting": 92,
+        "latex": 50,
+        "listPenalty": 57,
+        "overall": 58.755
+      },
+      "comparativeRanking": 11
+    },
+    {
+      "modelName": "Gemini 3 Flash Preview (Ai Studio)",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 6914,
+          "wordCount": 2566,
+          "characterCount": 19530,
+          "output": "",
+          "averageScores": {
+            "length": 34,
+            "quality": 95,
+            "formatting": 77.5,
+            "latex": 50,
+            "listPenalty": 80,
+            "overall": 52.9
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 6179,
+          "wordCount": 2231,
+          "characterCount": 16913,
+          "output": "",
+          "averageScores": {
+            "length": 21.5,
+            "quality": 90,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 67.5,
+            "overall": 44.9
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 6423,
+          "wordCount": 2379,
+          "characterCount": 18285,
+          "output": "",
+          "averageScores": {
+            "length": 22,
+            "quality": 70,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 52.5,
+            "overall": 40.7
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 5673,
+          "wordCount": 2090,
+          "characterCount": 15900,
+          "output": "",
+          "averageScores": {
+            "length": 26.25,
+            "quality": 90,
+            "formatting": 80,
+            "latex": 50,
+            "listPenalty": 55,
+            "overall": 45.25
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 6522,
+          "wordCount": 2405,
+          "characterCount": 18542,
+          "output": "",
+          "averageScores": {
+            "length": 31,
+            "quality": 85,
+            "formatting": 85,
+            "latex": 50,
+            "listPenalty": 25,
+            "overall": 44.849999999999994
+          }
+        }
+      ],
+      "averageTokenCount": 6342.2,
+      "averageWordCount": 2334.2,
+      "averageCharacterCount": 17834,
+      "finalScores": {
+        "length": 26.95,
+        "quality": 86,
+        "formatting": 85.5,
+        "latex": 50,
+        "listPenalty": 56,
+        "overall": 45.720000000000006
+      },
+      "comparativeRanking": 13
+    },
+    {
+      "modelName": "Kimi K2 Thinking",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 11988,
+          "wordCount": 4308,
+          "characterCount": 32894,
+          "output": "",
+          "averageScores": {
+            "length": 49.975,
+            "quality": 92.5,
+            "formatting": 75,
+            "latex": 50,
+            "listPenalty": 65,
+            "overall": 60.36
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 18271,
+          "wordCount": 6909,
+          "characterCount": 50873,
+          "output": "",
+          "averageScores": {
+            "length": 87.5,
+            "quality": 94,
+            "formatting": 93.5,
+            "latex": 50,
+            "listPenalty": 87.5,
+            "overall": 87.19999999999999
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 13832,
+          "wordCount": 4978,
+          "characterCount": 38181,
+          "output": "",
+          "averageScores": {
+            "length": 57.5,
+            "quality": 87.5,
+            "formatting": 85,
+            "latex": 50,
+            "listPenalty": 35,
+            "overall": 62.125
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 16388,
+          "wordCount": 6051,
+          "characterCount": 45587,
+          "output": "",
+          "averageScores": {
+            "length": 57.5,
+            "quality": 72.5,
+            "formatting": 70,
+            "latex": 50,
+            "listPenalty": 45,
+            "overall": 59.375
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 15199,
+          "wordCount": 5463,
+          "characterCount": 42373,
+          "output": "",
+          "averageScores": {
+            "length": 77.5,
+            "quality": 94,
+            "formatting": 52.5,
+            "latex": 50,
+            "listPenalty": 95,
+            "overall": 77.85
+          }
+        }
+      ],
+      "averageTokenCount": 15135.6,
+      "averageWordCount": 5541.8,
+      "averageCharacterCount": 41981.6,
+      "finalScores": {
+        "length": 65.995,
+        "quality": 88.1,
+        "formatting": 75.2,
+        "latex": 50,
+        "listPenalty": 65.5,
+        "overall": 69.382
+      },
+      "comparativeRanking": 3
+    },
+    {
+      "modelName": "Gemini 3 Pro (Gemini App)",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 7644,
+          "wordCount": 2813,
+          "characterCount": 21648,
+          "output": "",
+          "averageScores": {
+            "length": 32.5,
+            "quality": 90,
+            "formatting": 87.5,
+            "latex": 50,
+            "listPenalty": 60,
+            "overall": 50.25
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 6752,
+          "wordCount": 2420,
+          "characterCount": 18653,
+          "output": "",
+          "averageScores": {
+            "length": 33,
+            "quality": 85,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 57.5,
+            "overall": 49.8
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 8244,
+          "wordCount": 3045,
+          "characterCount": 22766,
+          "output": "",
+          "averageScores": {
+            "length": 34.5,
+            "quality": 90,
+            "formatting": 77.5,
+            "latex": 50,
+            "listPenalty": 40,
+            "overall": 48.45
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 8114,
+          "wordCount": 2895,
+          "characterCount": 21939,
+          "output": "",
+          "averageScores": {
+            "length": 46,
+            "quality": 92.5,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 15,
+            "overall": 54.474999999999994
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 6064,
+          "wordCount": 2185,
+          "characterCount": 16661,
+          "output": "",
+          "averageScores": {
+            "length": 20.5,
+            "quality": 85,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 52.5,
+            "overall": 42.05
+          }
+        }
+      ],
+      "averageTokenCount": 7363.6,
+      "averageWordCount": 2671.6,
+      "averageCharacterCount": 20333.4,
+      "finalScores": {
+        "length": 33.3,
+        "quality": 88.5,
+        "formatting": 87.5,
+        "latex": 50,
+        "listPenalty": 45,
+        "overall": 49.004999999999995
+      },
+      "comparativeRanking": 12
+    },
+    {
+      "modelName": "Deepeek V3.2 Thinking",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 11725,
+          "wordCount": 4220,
+          "characterCount": 32047,
+          "output": "",
+          "averageScores": {
+            "length": 50,
+            "quality": 87.5,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 52.5,
+            "overall": 60.125
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 13467,
+          "wordCount": 4582,
+          "characterCount": 36610,
+          "output": "",
+          "averageScores": {
+            "length": 51.5,
+            "quality": 92.5,
+            "formatting": 97.5,
+            "latex": 50,
+            "listPenalty": 57.5,
+            "overall": 62.775
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 7507,
+          "wordCount": 2587,
+          "characterCount": 20702,
+          "output": "",
+          "averageScores": {
+            "length": 29,
+            "quality": 85,
+            "formatting": 75,
+            "latex": 50,
+            "listPenalty": 65,
+            "overall": 46.65
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 10127,
+          "wordCount": 3638,
+          "characterCount": 27987,
+          "output": "",
+          "averageScores": {
+            "length": 60,
+            "quality": 91.5,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 82.5,
+            "overall": 69.475
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 12636,
+          "wordCount": 4394,
+          "characterCount": 34680,
+          "output": "",
+          "averageScores": {
+            "length": 55,
+            "quality": 95,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 50,
+            "overall": 63.75
+          }
+        }
+      ],
+      "averageTokenCount": 11092.4,
+      "averageWordCount": 3884.2,
+      "averageCharacterCount": 30405.2,
+      "finalScores": {
+        "length": 49.1,
+        "quality": 90.3,
+        "formatting": 89,
+        "latex": 50,
+        "listPenalty": 61.5,
+        "overall": 60.555
+      },
+      "comparativeRanking": 7
+    },
+    {
+      "modelName": "GPT 5.2 Extended thinking",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 14975,
+          "wordCount": 5669,
+          "characterCount": 40569,
+          "output": "",
+          "averageScores": {
+            "length": 70,
+            "quality": 92.5,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 90,
+            "overall": 76.375
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 12245,
+          "wordCount": 4677,
+          "characterCount": 33620,
+          "output": "",
+          "averageScores": {
+            "length": 50,
+            "quality": 95,
+            "formatting": 95,
+            "latex": 50,
+            "listPenalty": 60,
+            "overall": 62.25
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 12414,
+          "wordCount": 4791,
+          "characterCount": 34305,
+          "output": "",
+          "averageScores": {
+            "length": 55,
+            "quality": 90,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 60,
+            "overall": 64.25
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 13121,
+          "wordCount": 5078,
+          "characterCount": 36394,
+          "output": "",
+          "averageScores": {
+            "length": 61,
+            "quality": 92.5,
+            "formatting": 95,
+            "latex": 50,
+            "listPenalty": 67.5,
+            "overall": 69.225
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 13644,
+          "wordCount": 5373,
+          "characterCount": 38069,
+          "output": "",
+          "averageScores": {
+            "length": 55,
+            "quality": 90,
+            "formatting": 60,
+            "latex": 50,
+            "listPenalty": 60,
+            "overall": 61
+          }
+        }
+      ],
+      "averageTokenCount": 13279.8,
+      "averageWordCount": 5117.6,
+      "averageCharacterCount": 36591.4,
+      "finalScores": {
+        "length": 58.2,
+        "quality": 92,
+        "formatting": 86.5,
+        "latex": 50,
+        "listPenalty": 67.5,
+        "overall": 66.62
+      },
+      "comparativeRanking": 10
+    },
+    {
+      "modelName": "Qwen 3 Max Thinking",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 10730,
+          "wordCount": 4109,
+          "characterCount": 31347,
+          "output": "",
+          "averageScores": {
+            "length": 52.43,
+            "quality": 75,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 90,
+            "overall": 63.208
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 14820,
+          "wordCount": 5510,
+          "characterCount": 42833,
+          "output": "",
+          "averageScores": {
+            "length": 60,
+            "quality": 87.5,
+            "formatting": 80,
+            "latex": 50,
+            "listPenalty": 57.5,
+            "overall": 65.375
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 23119,
+          "wordCount": 8205,
+          "characterCount": 64782,
+          "output": "",
+          "averageScores": {
+            "length": 91,
+            "quality": 90,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 72.5,
+            "overall": 87.1
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 15876,
+          "wordCount": 5809,
+          "characterCount": 45604,
+          "output": "",
+          "averageScores": {
+            "length": 70,
+            "quality": 85,
+            "formatting": 77.5,
+            "latex": 50,
+            "listPenalty": 87.5,
+            "overall": 73.75
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 19978,
+          "wordCount": 7280,
+          "characterCount": 57284,
+          "output": "",
+          "averageScores": {
+            "length": 87.5,
+            "quality": 92.5,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 87.5,
+            "overall": 86.875
+          }
+        }
+      ],
+      "averageTokenCount": 16904.6,
+      "averageWordCount": 6182.6,
+      "averageCharacterCount": 48370,
+      "finalScores": {
+        "length": 72.186,
+        "quality": 86,
+        "formatting": 86.5,
+        "latex": 50,
+        "listPenalty": 79,
+        "overall": 75.26160000000002
+      },
+      "comparativeRanking": 6
+    },
+    {
+      "modelName": "Gemini 2.5 Flash Preview-09-2025",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 11811,
+          "wordCount": 4119,
+          "characterCount": 33064,
+          "output": "",
+          "averageScores": {
+            "length": 49.5,
+            "quality": 90,
+            "formatting": 80,
+            "latex": 50,
+            "listPenalty": 57.5,
+            "overall": 59.45
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 9891,
+          "wordCount": 3320,
+          "characterCount": 27041,
+          "output": "",
+          "averageScores": {
+            "length": 47.5,
+            "quality": 82.5,
+            "formatting": 80,
+            "latex": 50,
+            "listPenalty": 27.5,
+            "overall": 54.125
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 16108,
+          "wordCount": 5593,
+          "characterCount": 44366,
+          "output": "",
+          "averageScores": {
+            "length": 65,
+            "quality": 72.5,
+            "formatting": 85,
+            "latex": 50,
+            "listPenalty": 30,
+            "overall": 63.875
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 19459,
+          "wordCount": 6819,
+          "characterCount": 53307,
+          "output": "",
+          "averageScores": {
+            "length": 64,
+            "quality": 92.5,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 55,
+            "overall": 69.275
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 7196,
+          "wordCount": 2538,
+          "characterCount": 20270,
+          "output": "",
+          "averageScores": {
+            "length": 47,
+            "quality": 77.5,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 25,
+            "overall": 53.825
+          }
+        }
+      ],
+      "averageTokenCount": 12893,
+      "averageWordCount": 4477.8,
+      "averageCharacterCount": 35609.6,
+      "finalScores": {
+        "length": 54.6,
+        "quality": 83,
+        "formatting": 85,
+        "latex": 50,
+        "listPenalty": 39,
+        "overall": 60.10999999999999
+      },
+      "comparativeRanking": 4
+    },
+    {
+      "modelName": "Grok 4.1",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 5245,
+          "wordCount": 2012,
+          "characterCount": 14794,
+          "output": "",
+          "averageScores": {
+            "length": 7.5,
+            "quality": 62.5,
+            "formatting": 60,
+            "latex": 50,
+            "listPenalty": 45,
+            "overall": 26.875
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 6167,
+          "wordCount": 2340,
+          "characterCount": 17679,
+          "output": "",
+          "averageScores": {
+            "length": 14,
+            "quality": 47.5,
+            "formatting": 57.5,
+            "latex": 50,
+            "listPenalty": 15,
+            "overall": 25.275
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 7553,
+          "wordCount": 2919,
+          "characterCount": 21797,
+          "output": "",
+          "averageScores": {
+            "length": 32.5,
+            "quality": 85,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 50,
+            "overall": 48.75
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 4902,
+          "wordCount": 1819,
+          "characterCount": 13697,
+          "output": "",
+          "averageScores": {
+            "length": 25.5,
+            "quality": 85,
+            "formatting": 75,
+            "latex": 50,
+            "listPenalty": 72.5,
+            "overall": 45.3
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 6120,
+          "wordCount": 2362,
+          "characterCount": 17368,
+          "output": "",
+          "averageScores": {
+            "length": 10,
+            "quality": 80,
+            "formatting": 72.5,
+            "latex": 50,
+            "listPenalty": 55,
+            "overall": 33.25
+          }
+        }
+      ],
+      "averageTokenCount": 5997.4,
+      "averageWordCount": 2290.4,
+      "averageCharacterCount": 17067,
+      "finalScores": {
+        "length": 17.9,
+        "quality": 72,
+        "formatting": 71,
+        "latex": 50,
+        "listPenalty": 47.5,
+        "overall": 35.89
+      },
+      "comparativeRanking": 14
+    },
+    {
+      "modelName": "GPT 5.2 Instant",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 4217,
+          "wordCount": 1569,
+          "characterCount": 12637,
+          "output": "",
+          "averageScores": {
+            "length": 25,
+            "quality": 55,
+            "formatting": 65,
+            "latex": 50,
+            "listPenalty": 100,
+            "overall": 42.25
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 3766,
+          "wordCount": 1296,
+          "characterCount": 10999,
+          "output": "",
+          "averageScores": {
+            "length": 50,
+            "quality": 82.5,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 95,
+            "overall": 63.375
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 3539,
+          "wordCount": 1238,
+          "characterCount": 10415,
+          "output": "",
+          "averageScores": {
+            "length": 50,
+            "quality": 67.5,
+            "formatting": 75,
+            "latex": 50,
+            "listPenalty": 90,
+            "overall": 59.125
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 3447,
+          "wordCount": 1212,
+          "characterCount": 10137,
+          "output": "",
+          "averageScores": {
+            "length": 20,
+            "quality": 47.5,
+            "formatting": 55,
+            "latex": 50,
+            "listPenalty": 70,
+            "overall": 34.125
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 3686,
+          "wordCount": 1381,
+          "characterCount": 10812,
+          "output": "",
+          "averageScores": {
+            "length": 38.5,
+            "quality": 65,
+            "formatting": 55,
+            "latex": 50,
+            "listPenalty": 90,
+            "overall": 49.849999999999994
+          }
+        }
+      ],
+      "averageTokenCount": 3731,
+      "averageWordCount": 1339.2,
+      "averageCharacterCount": 11000,
+      "finalScores": {
+        "length": 36.7,
+        "quality": 63.5,
+        "formatting": 68,
+        "latex": 50,
+        "listPenalty": 89,
+        "overall": 49.745
+      },
+      "comparativeRanking": 16
+    },
+    {
+      "modelName": "GLM-4.6V",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 7440,
+          "wordCount": 2693,
+          "characterCount": 21090,
+          "output": "",
+          "averageScores": {
+            "length": 13,
+            "quality": 85,
+            "formatting": 85,
+            "latex": 50,
+            "listPenalty": 45,
+            "overall": 36.05
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 5226,
+          "wordCount": 1885,
+          "characterCount": 14664,
+          "output": "",
+          "averageScores": {
+            "length": 10,
+            "quality": 75,
+            "formatting": 62.5,
+            "latex": 50,
+            "listPenalty": 40,
+            "overall": 30
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 4963,
+          "wordCount": 1779,
+          "characterCount": 13945,
+          "output": "",
+          "averageScores": {
+            "length": 17.5,
+            "quality": 87.5,
+            "formatting": 70,
+            "latex": 50,
+            "listPenalty": 65,
+            "overall": 39.625
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 3893,
+          "wordCount": 1485,
+          "characterCount": 11359,
+          "output": "",
+          "averageScores": {
+            "length": 14.85,
+            "quality": 52.5,
+            "formatting": 85,
+            "latex": 50,
+            "listPenalty": 97.5,
+            "overall": 37.535
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 4986,
+          "wordCount": 1779,
+          "characterCount": 13707,
+          "output": "",
+          "averageScores": {
+            "length": 3.5,
+            "quality": 57.5,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 75,
+            "overall": 29.975
+          }
+        }
+      ],
+      "averageTokenCount": 5301.6,
+      "averageWordCount": 1924.2,
+      "averageCharacterCount": 14953,
+      "finalScores": {
+        "length": 11.77,
+        "quality": 71.5,
+        "formatting": 79,
+        "latex": 50,
+        "listPenalty": 64.5,
+        "overall": 34.637
+      },
+      "comparativeRanking": 15
+    },
+    {
+      "modelName": "GPT 5.2 Pro Extended thinking",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 24292,
+          "wordCount": 9225,
+          "characterCount": 67500,
+          "output": "",
+          "averageScores": {
+            "length": 97,
+            "quality": 96.5,
+            "formatting": 47.5,
+            "latex": 50,
+            "listPenalty": 55,
+            "overall": 85.425
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 10033,
+          "wordCount": 3948,
+          "characterCount": 28352,
+          "output": "",
+          "averageScores": {
+            "length": 45,
+            "quality": 87.5,
+            "formatting": 52.5,
+            "latex": 50,
+            "listPenalty": 65,
+            "overall": 54.375
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 17549,
+          "wordCount": 6825,
+          "characterCount": 49124,
+          "output": "",
+          "averageScores": {
+            "length": 70.5,
+            "quality": 87.5,
+            "formatting": 42.5,
+            "latex": 50,
+            "listPenalty": 75,
+            "overall": 69.675
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 17549,
+          "wordCount": 6825,
+          "characterCount": 49124,
+          "output": "",
+          "averageScores": {
+            "length": 78,
+            "quality": 92.5,
+            "formatting": 55,
+            "latex": 50,
+            "listPenalty": 55,
+            "overall": 74.175
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 21973,
+          "wordCount": 8515,
+          "characterCount": 62145,
+          "output": "",
+          "averageScores": {
+            "length": 72.5,
+            "quality": 94,
+            "formatting": 55,
+            "latex": 50,
+            "listPenalty": 97.5,
+            "overall": 75.35
+          }
+        }
+      ],
+      "averageTokenCount": 18279.2,
+      "averageWordCount": 7067.6,
+      "averageCharacterCount": 51249,
+      "finalScores": {
+        "length": 72.6,
+        "quality": 91.6,
+        "formatting": 50.5,
+        "latex": 50,
+        "listPenalty": 69.5,
+        "overall": 71.8
+      },
+      "comparativeRanking": 2
+    },
+    {
+      "modelName": "GPT 5.1 Extended thinking",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 15019,
+          "wordCount": 5790,
+          "characterCount": 42506,
+          "output": "",
+          "averageScores": {
+            "length": 73.5,
+            "quality": 92.5,
+            "formatting": 52.5,
+            "latex": 50,
+            "listPenalty": 35,
+            "overall": 69.225
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 15379,
+          "wordCount": 5904,
+          "characterCount": 43423,
+          "output": "",
+          "averageScores": {
+            "length": 62.25,
+            "quality": 91,
+            "formatting": 97.5,
+            "latex": 50,
+            "listPenalty": 70,
+            "overall": 70.25
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 14513,
+          "wordCount": 5703,
+          "characterCount": 41432,
+          "output": "",
+          "averageScores": {
+            "length": 55,
+            "quality": 87.5,
+            "formatting": 75,
+            "latex": 50,
+            "listPenalty": 55,
+            "overall": 61.625
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 15071,
+          "wordCount": 5846,
+          "characterCount": 42442,
+          "output": "",
+          "averageScores": {
+            "length": 73.5,
+            "quality": 92.5,
+            "formatting": 40,
+            "latex": 50,
+            "listPenalty": 60,
+            "overall": 70.475
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 13943,
+          "wordCount": 5388,
+          "characterCount": 39874,
+          "output": "",
+          "averageScores": {
+            "length": 67.5,
+            "quality": 90,
+            "formatting": 77.5,
+            "latex": 50,
+            "listPenalty": 62.5,
+            "overall": 70.5
+          }
+        }
+      ],
+      "averageTokenCount": 14785,
+      "averageWordCount": 5726.2,
+      "averageCharacterCount": 41935.4,
+      "finalScores": {
+        "length": 66.35,
+        "quality": 90.7,
+        "formatting": 68.5,
+        "latex": 50,
+        "listPenalty": 56.5,
+        "overall": 68.41499999999999
+      },
+      "comparativeRanking": 9
+    },
+    {
+      "modelName": "Claude Sonnet 4.5 Thinking",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 37705,
+          "wordCount": 13968,
+          "characterCount": 103956,
+          "output": "",
+          "averageScores": {
+            "length": 100,
+            "quality": 95,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 72.5,
+            "overall": 93.25
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 26867,
+          "wordCount": 9964,
+          "characterCount": 74052,
+          "output": "",
+          "averageScores": {
+            "length": 100,
+            "quality": 96.5,
+            "formatting": 97.5,
+            "latex": 50,
+            "listPenalty": 85,
+            "overall": 95.225
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 26916,
+          "wordCount": 10624,
+          "characterCount": 75705,
+          "output": "",
+          "averageScores": {
+            "length": 100,
+            "quality": 95,
+            "formatting": 92.5,
+            "latex": 50,
+            "listPenalty": 60,
+            "overall": 92
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 30883,
+          "wordCount": 11144,
+          "characterCount": 86249,
+          "output": "",
+          "averageScores": {
+            "length": 100,
+            "quality": 95,
+            "formatting": 95,
+            "latex": 50,
+            "listPenalty": 77.5,
+            "overall": 94
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 27291,
+          "wordCount": 10546,
+          "characterCount": 77688,
+          "output": "",
+          "averageScores": {
+            "length": 100,
+            "quality": 97.5,
+            "formatting": 95,
+            "latex": 50,
+            "listPenalty": 60,
+            "overall": 92.625
+          }
+        }
+      ],
+      "averageTokenCount": 29932.4,
+      "averageWordCount": 11249.2,
+      "averageCharacterCount": 83530,
+      "finalScores": {
+        "length": 100,
+        "quality": 95.8,
+        "formatting": 94.5,
+        "latex": 50,
+        "listPenalty": 71,
+        "overall": 93.42
+      },
+      "comparativeRanking": 1
+    },
+    {
+      "modelName": "Claude Haiku 4.5 Thinking",
+      "runs": [
+        {
+          "runNumber": 1,
+          "tokenCount": 15401,
+          "wordCount": 6010,
+          "characterCount": 43744,
+          "output": "",
+          "averageScores": {
+            "length": 71,
+            "quality": 85,
+            "formatting": 85,
+            "latex": 50,
+            "listPenalty": 67.5,
+            "overall": 73.1
+          }
+        },
+        {
+          "runNumber": 2,
+          "tokenCount": 13738,
+          "wordCount": 5192,
+          "characterCount": 39132,
+          "output": "",
+          "averageScores": {
+            "length": 66,
+            "quality": 77.5,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 87.5,
+            "overall": 71.475
+          }
+        },
+        {
+          "runNumber": 3,
+          "tokenCount": 17599,
+          "wordCount": 7026,
+          "characterCount": 50519,
+          "output": "",
+          "averageScores": {
+            "length": 71,
+            "quality": 82.5,
+            "formatting": 95,
+            "latex": 50,
+            "listPenalty": 97.5,
+            "overall": 76.725
+          }
+        },
+        {
+          "runNumber": 4,
+          "tokenCount": 18195,
+          "wordCount": 7523,
+          "characterCount": 51705,
+          "output": "",
+          "averageScores": {
+            "length": 67.5,
+            "quality": 85,
+            "formatting": 90,
+            "latex": 50,
+            "listPenalty": 90,
+            "overall": 73.75
+          }
+        },
+        {
+          "runNumber": 5,
+          "tokenCount": 17786,
+          "wordCount": 6840,
+          "characterCount": 50480,
+          "output": "",
+          "averageScores": {
+            "length": 78,
+            "quality": 87.5,
+            "formatting": 85,
+            "latex": 50,
+            "listPenalty": 70,
+            "overall": 77.925
+          }
+        }
+      ],
+      "averageTokenCount": 16543.8,
+      "averageWordCount": 6518.2,
+      "averageCharacterCount": 47116,
+      "finalScores": {
+        "length": 70.7,
+        "quality": 83.5,
+        "formatting": 89,
+        "latex": 50,
+        "listPenalty": 82.5,
+        "overall": 74.595
+      },
+      "comparativeRanking": 8
+    }
+  ],
+  "comparativeAnalysis": "## Pairwise Comparison Results\n\n| Match | MiMo Winner | Nemotron Winner |\n|-------|-------------|---------------|\n| Grok 4.1 vs GPT 5.2 Instant | Grok 4.1 | Grok 4.1 |\n| Grok 4.1 vs GLM-4.6V | Grok 4.1 | Grok 4.1 |\n| GPT 5.2 Instant vs GLM-4.6V | GLM-4.6V | GLM-4.6V |\n| Grok 4.1 vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| GPT 5.2 Instant vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| GLM-4.6V vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| Grok 4.1 vs GPT 5.1 Extended thinking | GPT 5.1 Extended thinking | GPT 5.1 Extended thinking |\n| GPT 5.2 Instant vs GPT 5.1 Extended thinking | GPT 5.1 Extended thinking | GPT 5.1 Extended thinking |\n| GLM-4.6V vs GPT 5.1 Extended thinking | GLM-4.6V | GPT 5.1 Extended thinking |\n| GPT 5.2 Pro Extended thinking vs GPT 5.1 Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| Gemini 2.5 Pro (Ai Studio) vs GPT 5.2 Instant | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Gemini 2.5 Pro (Ai Studio) vs Grok 4.1 | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Gemini 2.5 Pro (Ai Studio) vs GPT 5.2 Pro Extended thinking | Gemini 2.5 Pro (Ai Studio) | GPT 5.2 Pro Extended thinking |\n| Gemini 2.5 Pro (Ai Studio) vs GLM-4.6V | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Gemini 2.5 Pro (Ai Studio) vs GPT 5.1 Extended thinking | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Gemini 2.5 Pro (Ai Studio) vs Gemini 3 Pro Preview (Ai Studio) | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Gemini 3 Pro Preview (Ai Studio) vs Grok 4.1 | Gemini 3 Pro Preview (Ai Studio) | Gemini 3 Pro Preview (Ai Studio) |\n| Gemini 3 Pro Preview (Ai Studio) vs GPT 5.2 Instant | Gemini 3 Pro Preview (Ai Studio) | Gemini 3 Pro Preview (Ai Studio) |\n| Gemini 3 Pro Preview (Ai Studio) vs GLM-4.6V | Gemini 3 Pro Preview (Ai Studio) | Gemini 3 Pro Preview (Ai Studio) |\n| Gemini 3 Pro Preview (Ai Studio) vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| Gemini 3 Pro Preview (Ai Studio) vs GPT 5.1 Extended thinking | GPT 5.1 Extended thinking | GPT 5.1 Extended thinking |\n| Gemini 2.5 Pro (Ai Studio) vs Gemini 3 Flash Preview (Ai Studio) | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Gemini 3 Pro Preview (Ai Studio) vs Gemini 3 Flash Preview (Ai Studio) | Gemini 3 Pro Preview (Ai Studio) | Gemini 3 Pro Preview (Ai Studio) |\n| Gemini 3 Flash Preview (Ai Studio) vs GPT 5.2 Instant | Gemini 3 Flash Preview (Ai Studio) | Gemini 3 Flash Preview (Ai Studio) |\n| Gemini 3 Flash Preview (Ai Studio) vs Grok 4.1 | Gemini 3 Flash Preview (Ai Studio) | Grok 4.1 |\n| Gemini 3 Flash Preview (Ai Studio) vs GLM-4.6V | Gemini 3 Flash Preview (Ai Studio) | GLM-4.6V |\n| Gemini 3 Flash Preview (Ai Studio) vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| Gemini 3 Flash Preview (Ai Studio) vs GPT 5.1 Extended thinking | GPT 5.1 Extended thinking | GPT 5.1 Extended thinking |\n| Gemini 3 Pro Preview (Ai Studio) vs Kimi K2 Thinking | Kimi K2 Thinking | Kimi K2 Thinking |\n| Gemini 2.5 Pro (Ai Studio) vs Kimi K2 Thinking | Gemini 2.5 Pro (Ai Studio) | Kimi K2 Thinking |\n| Gemini 3 Flash Preview (Ai Studio) vs Kimi K2 Thinking | Kimi K2 Thinking | Kimi K2 Thinking |\n| Kimi K2 Thinking vs Grok 4.1 | Kimi K2 Thinking | Kimi K2 Thinking |\n| Kimi K2 Thinking vs GPT 5.2 Instant | Kimi K2 Thinking | Kimi K2 Thinking |\n| Kimi K2 Thinking vs GPT 5.2 Pro Extended thinking | Kimi K2 Thinking | GPT 5.2 Pro Extended thinking |\n| Kimi K2 Thinking vs GLM-4.6V | Kimi K2 Thinking | Kimi K2 Thinking |\n| Kimi K2 Thinking vs GPT 5.1 Extended thinking | Kimi K2 Thinking | Kimi K2 Thinking |\n| Gemini 3 Pro Preview (Ai Studio) vs Gemini 3 Pro (Gemini App) | Gemini 3 Pro Preview (Ai Studio) | Gemini 3 Pro Preview (Ai Studio) |\n| Gemini 2.5 Pro (Ai Studio) vs Gemini 3 Pro (Gemini App) | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Kimi K2 Thinking vs Gemini 3 Pro (Gemini App) | Kimi K2 Thinking | Kimi K2 Thinking |\n| Gemini 3 Flash Preview (Ai Studio) vs Gemini 3 Pro (Gemini App) | Gemini 3 Pro (Gemini App) | Gemini 3 Pro (Gemini App) |\n| Gemini 3 Pro (Gemini App) vs Grok 4.1 | Gemini 3 Pro (Gemini App) | Gemini 3 Pro (Gemini App) |\n| Gemini 3 Pro (Gemini App) vs GPT 5.2 Instant | Gemini 3 Pro (Gemini App) | Gemini 3 Pro (Gemini App) |\n| Gemini 3 Pro (Gemini App) vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| Gemini 3 Pro (Gemini App) vs GLM-4.6V | Gemini 3 Pro (Gemini App) | Gemini 3 Pro (Gemini App) |\n| Gemini 3 Pro (Gemini App) vs GPT 5.1 Extended thinking | GPT 5.1 Extended thinking | GPT 5.1 Extended thinking |\n| Gemini 3 Pro Preview (Ai Studio) vs Deepeek V3.2 Thinking | Deepeek V3.2 Thinking | Deepeek V3.2 Thinking |\n| Gemini 2.5 Pro (Ai Studio) vs Deepeek V3.2 Thinking | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Kimi K2 Thinking vs Deepeek V3.2 Thinking | Kimi K2 Thinking | Kimi K2 Thinking |\n| Gemini 3 Flash Preview (Ai Studio) vs Deepeek V3.2 Thinking | Deepeek V3.2 Thinking | Deepeek V3.2 Thinking |\n| Gemini 3 Pro (Gemini App) vs Deepeek V3.2 Thinking | Deepeek V3.2 Thinking | Deepeek V3.2 Thinking |\n| Deepeek V3.2 Thinking vs GPT 5.2 Instant | Deepeek V3.2 Thinking | Deepeek V3.2 Thinking |\n| Deepeek V3.2 Thinking vs Grok 4.1 | Deepeek V3.2 Thinking | Deepeek V3.2 Thinking |\n| Deepeek V3.2 Thinking vs GLM-4.6V | Deepeek V3.2 Thinking | Deepeek V3.2 Thinking |\n| Deepeek V3.2 Thinking vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| Deepeek V3.2 Thinking vs GPT 5.1 Extended thinking | Deepeek V3.2 Thinking | GPT 5.1 Extended thinking |\n| Gemini 3 Pro Preview (Ai Studio) vs GPT 5.2 Extended thinking | GPT 5.2 Extended thinking | GPT 5.2 Extended thinking |\n| Gemini 2.5 Pro (Ai Studio) vs GPT 5.2 Extended thinking | Gemini 2.5 Pro (Ai Studio) | Gemini 2.5 Pro (Ai Studio) |\n| Gemini 3 Flash Preview (Ai Studio) vs GPT 5.2 Extended thinking | GPT 5.2 Extended thinking | GPT 5.2 Extended thinking |\n| Kimi K2 Thinking vs GPT 5.2 Extended thinking | Kimi K2 Thinking | Kimi K2 Thinking |\n| Deepeek V3.2 Thinking vs GPT 5.2 Extended thinking | Deepeek V3.2 Thinking | GPT 5.2 Extended thinking |\n| Gemini 3 Pro (Gemini App) vs GPT 5.2 Extended thinking | GPT 5.2 Extended thinking | GPT 5.2 Extended thinking |\n| GPT 5.2 Extended thinking vs Grok 4.1 | GPT 5.2 Extended thinking | GPT 5.2 Extended thinking |\n| GPT 5.2 Extended thinking vs GPT 5.2 Instant | GPT 5.2 Extended thinking | GPT 5.2 Instant |\n| GPT 5.2 Extended thinking vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| GPT 5.2 Extended thinking vs GLM-4.6V | GPT 5.2 Extended thinking | GPT 5.2 Extended thinking |\n| GPT 5.2 Extended thinking vs GPT 5.1 Extended thinking | GPT 5.1 Extended thinking | GPT 5.1 Extended thinking |\n| Gemini 2.5 Pro (Ai Studio) vs Qwen 3 Max Thinking | Gemini 2.5 Pro (Ai Studio) | Qwen 3 Max Thinking |\n| Gemini 3 Pro Preview (Ai Studio) vs Qwen 3 Max Thinking | Gemini 3 Pro Preview (Ai Studio) | Qwen 3 Max Thinking |\n| Kimi K2 Thinking vs Qwen 3 Max Thinking | Kimi K2 Thinking | Qwen 3 Max Thinking |\n| Gemini 3 Flash Preview (Ai Studio) vs Qwen 3 Max Thinking | Gemini 3 Flash Preview (Ai Studio) | Qwen 3 Max Thinking |\n| Gemini 3 Pro (Gemini App) vs Qwen 3 Max Thinking | Gemini 3 Pro (Gemini App) | Qwen 3 Max Thinking |\n| Deepeek V3.2 Thinking vs Qwen 3 Max Thinking | Deepeek V3.2 Thinking | Qwen 3 Max Thinking |\n| GPT 5.2 Extended thinking vs Qwen 3 Max Thinking | Qwen 3 Max Thinking | Qwen 3 Max Thinking |\n| Qwen 3 Max Thinking vs Grok 4.1 | Qwen 3 Max Thinking | Qwen 3 Max Thinking |\n| Qwen 3 Max Thinking vs GPT 5.2 Instant | Qwen 3 Max Thinking | Qwen 3 Max Thinking |\n| Qwen 3 Max Thinking vs GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| Qwen 3 Max Thinking vs GLM-4.6V | Qwen 3 Max Thinking | Qwen 3 Max Thinking |\n| Qwen 3 Max Thinking vs GPT 5.1 Extended thinking | Qwen 3 Max Thinking | Qwen 3 Max Thinking |\n| Gemini 3 Pro Preview (Ai Studio) vs Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Gemini 2.5 Pro (Ai Studio) vs Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Kimi K2 Thinking vs Gemini 2.5 Flash Preview-09-2025 | Kimi K2 Thinking | Gemini 2.5 Flash Preview-09-2025 |\n| Gemini 3 Flash Preview (Ai Studio) vs Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Gemini 3 Pro (Gemini App) vs Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Deepeek V3.2 Thinking vs Gemini 2.5 Flash Preview-09-2025 | Deepeek V3.2 Thinking | Gemini 2.5 Flash Preview-09-2025 |\n| Qwen 3 Max Thinking vs Gemini 2.5 Flash Preview-09-2025 | Qwen 3 Max Thinking | Qwen 3 Max Thinking |\n| GPT 5.2 Extended thinking vs Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Gemini 2.5 Flash Preview-09-2025 vs Grok 4.1 | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Gemini 2.5 Flash Preview-09-2025 vs GPT 5.2 Instant | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Gemini 2.5 Flash Preview-09-2025 vs GLM-4.6V | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Gemini 2.5 Flash Preview-09-2025 vs GPT 5.2 Pro Extended thinking | Gemini 2.5 Flash Preview-09-2025 | GPT 5.2 Pro Extended thinking |\n| Gemini 2.5 Flash Preview-09-2025 vs GPT 5.1 Extended thinking | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Gemini 3 Pro Preview (Ai Studio) vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Gemini 2.5 Pro (Ai Studio) vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Kimi K2 Thinking vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Gemini 3 Flash Preview (Ai Studio) vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Deepeek V3.2 Thinking vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Gemini 3 Pro (Gemini App) vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Gemini 2.5 Pro (Ai Studio) vs Claude Haiku 4.5 Thinking | Gemini 2.5 Pro (Ai Studio) | Claude Haiku 4.5 Thinking |\n| Gemini 3 Pro Preview (Ai Studio) vs Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking |\n| Gemini 3 Flash Preview (Ai Studio) vs Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking |\n| Kimi K2 Thinking vs Claude Haiku 4.5 Thinking | Kimi K2 Thinking | Claude Haiku 4.5 Thinking |\n| Deepeek V3.2 Thinking vs Claude Haiku 4.5 Thinking | Deepeek V3.2 Thinking | Claude Haiku 4.5 Thinking |\n| Gemini 3 Pro (Gemini App) vs Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking |\n| GPT 5.2 Extended thinking vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| GPT 5.2 Extended thinking vs Claude Haiku 4.5 Thinking | GPT 5.2 Extended thinking | Claude Haiku 4.5 Thinking |\n| Qwen 3 Max Thinking vs Claude Haiku 4.5 Thinking | Qwen 3 Max Thinking | Qwen 3 Max Thinking |\n| Qwen 3 Max Thinking vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Gemini 2.5 Flash Preview-09-2025 vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Gemini 2.5 Flash Preview-09-2025 vs Claude Haiku 4.5 Thinking | Gemini 2.5 Flash Preview-09-2025 | Gemini 2.5 Flash Preview-09-2025 |\n| Grok 4.1 vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Grok 4.1 vs Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking |\n| GPT 5.2 Instant vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| GPT 5.2 Instant vs Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking |\n| GLM-4.6V vs Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking | Claude Haiku 4.5 Thinking |\n| GLM-4.6V vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| GPT 5.2 Pro Extended thinking vs Claude Sonnet 4.5 Thinking | GPT 5.2 Pro Extended thinking | Claude Sonnet 4.5 Thinking |\n| GPT 5.2 Pro Extended thinking vs Claude Haiku 4.5 Thinking | GPT 5.2 Pro Extended thinking | GPT 5.2 Pro Extended thinking |\n| GPT 5.1 Extended thinking vs Claude Haiku 4.5 Thinking | GPT 5.1 Extended thinking | Claude Haiku 4.5 Thinking |\n| GPT 5.1 Extended thinking vs Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n| Claude Sonnet 4.5 Thinking vs Claude Haiku 4.5 Thinking | Claude Sonnet 4.5 Thinking | Claude Sonnet 4.5 Thinking |\n\n## Win Counts\n\n- **Claude Sonnet 4.5 Thinking**: 29 wins\n- **GPT 5.2 Pro Extended thinking**: 26 wins\n- **Kimi K2 Thinking**: 23 wins\n- **Gemini 2.5 Flash Preview-09-2025**: 23 wins\n- **Gemini 2.5 Pro (Ai Studio)**: 22 wins\n- **Qwen 3 Max Thinking**: 20 wins\n- **Deepeek V3.2 Thinking**: 17 wins\n- **Claude Haiku 4.5 Thinking**: 17 wins\n- **GPT 5.1 Extended thinking**: 15 wins\n- **GPT 5.2 Extended thinking**: 13 wins\n- **Gemini 3 Pro Preview (Ai Studio)**: 11 wins\n- **Gemini 3 Pro (Gemini App)**: 9 wins\n- **Gemini 3 Flash Preview (Ai Studio)**: 5 wins\n- **Grok 4.1**: 5 wins\n- **GLM-4.6V**: 4 wins\n- **GPT 5.2 Instant**: 1 wins\n",
+  "pairwiseComparisons": [
+    {
+      "modelA": "Grok 4.1",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Grok 4.1",
+      "secondJudgeMWinner": "Grok 4.1"
+    },
+    {
+      "modelA": "Grok 4.1",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Grok 4.1",
+      "secondJudgeMWinner": "Grok 4.1"
+    },
+    {
+      "modelA": "GPT 5.2 Instant",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "GLM-4.6V",
+      "secondJudgeMWinner": "GLM-4.6V"
+    },
+    {
+      "modelA": "Grok 4.1",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Instant",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "GLM-4.6V",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Grok 4.1",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "GPT 5.1 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.1 Extended thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Instant",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "GPT 5.1 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.1 Extended thinking"
+    },
+    {
+      "modelA": "GLM-4.6V",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "GLM-4.6V",
+      "secondJudgeMWinner": "GPT 5.1 Extended thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Pro Extended thinking",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Gemini 3 Pro Preview (Ai Studio)",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "Gemini 3 Pro Preview (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 3 Pro Preview (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Gemini 3 Pro Preview (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 3 Pro Preview (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Gemini 3 Pro Preview (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 3 Pro Preview (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "GPT 5.1 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.1 Extended thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Gemini 3 Flash Preview (Ai Studio)",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Gemini 3 Flash Preview (Ai Studio)",
+      "mimoWinner": "Gemini 3 Pro Preview (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 3 Pro Preview (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Gemini 3 Flash Preview (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 3 Flash Preview (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "Gemini 3 Flash Preview (Ai Studio)",
+      "secondJudgeMWinner": "Grok 4.1"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Gemini 3 Flash Preview (Ai Studio)",
+      "secondJudgeMWinner": "GLM-4.6V"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "GPT 5.1 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.1 Extended thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Kimi K2 Thinking",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Kimi K2 Thinking",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "Kimi K2 Thinking",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Gemini 3 Pro (Gemini App)",
+      "mimoWinner": "Gemini 3 Pro Preview (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 3 Pro Preview (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Gemini 3 Pro (Gemini App)",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "Gemini 3 Pro (Gemini App)",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "Gemini 3 Pro (Gemini App)",
+      "mimoWinner": "Gemini 3 Pro (Gemini App)",
+      "secondJudgeMWinner": "Gemini 3 Pro (Gemini App)"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "Gemini 3 Pro (Gemini App)",
+      "secondJudgeMWinner": "Gemini 3 Pro (Gemini App)"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Gemini 3 Pro (Gemini App)",
+      "secondJudgeMWinner": "Gemini 3 Pro (Gemini App)"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Gemini 3 Pro (Gemini App)",
+      "secondJudgeMWinner": "Gemini 3 Pro (Gemini App)"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "GPT 5.1 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.1 Extended thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Deepeek V3.2 Thinking",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Deepeek V3.2 Thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Deepeek V3.2 Thinking",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "Deepeek V3.2 Thinking",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "Deepeek V3.2 Thinking",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Deepeek V3.2 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "Deepeek V3.2 Thinking",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Deepeek V3.2 Thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Deepeek V3.2 Thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Deepeek V3.2 Thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Deepeek V3.2 Thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "GPT 5.1 Extended thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "GPT 5.2 Extended thinking",
+      "mimoWinner": "GPT 5.2 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Extended thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "GPT 5.2 Extended thinking",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Gemini 2.5 Pro (Ai Studio)"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "GPT 5.2 Extended thinking",
+      "mimoWinner": "GPT 5.2 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Extended thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "GPT 5.2 Extended thinking",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Kimi K2 Thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "GPT 5.2 Extended thinking",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "GPT 5.2 Extended thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "GPT 5.2 Extended thinking",
+      "mimoWinner": "GPT 5.2 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Extended thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "GPT 5.2 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Extended thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "GPT 5.2 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Instant"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "GPT 5.2 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Extended thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "GPT 5.1 Extended thinking",
+      "secondJudgeMWinner": "GPT 5.1 Extended thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Qwen 3 Max Thinking",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Qwen 3 Max Thinking",
+      "mimoWinner": "Gemini 3 Pro Preview (Ai Studio)",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "Qwen 3 Max Thinking",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "Qwen 3 Max Thinking",
+      "mimoWinner": "Gemini 3 Flash Preview (Ai Studio)",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "Qwen 3 Max Thinking",
+      "mimoWinner": "Gemini 3 Pro (Gemini App)",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "Qwen 3 Max Thinking",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "Qwen 3 Max Thinking",
+      "mimoWinner": "Qwen 3 Max Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Qwen 3 Max Thinking",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "Qwen 3 Max Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Qwen 3 Max Thinking",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Qwen 3 Max Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Qwen 3 Max Thinking",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Qwen 3 Max Thinking",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Qwen 3 Max Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Qwen 3 Max Thinking",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "Qwen 3 Max Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Gemini 2.5 Flash Preview-09-2025",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Gemini 2.5 Flash Preview-09-2025",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "Gemini 2.5 Flash Preview-09-2025",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "Gemini 2.5 Flash Preview-09-2025",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "Gemini 2.5 Flash Preview-09-2025",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "Gemini 2.5 Flash Preview-09-2025",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Qwen 3 Max Thinking",
+      "modelB": "Gemini 2.5 Flash Preview-09-2025",
+      "mimoWinner": "Qwen 3 Max Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "Gemini 2.5 Flash Preview-09-2025",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Gemini 2.5 Flash Preview-09-2025",
+      "modelB": "Grok 4.1",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Gemini 2.5 Flash Preview-09-2025",
+      "modelB": "GPT 5.2 Instant",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Gemini 2.5 Flash Preview-09-2025",
+      "modelB": "GLM-4.6V",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Gemini 2.5 Flash Preview-09-2025",
+      "modelB": "GPT 5.2 Pro Extended thinking",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Flash Preview-09-2025",
+      "modelB": "GPT 5.1 Extended thinking",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Pro (Ai Studio)",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Gemini 2.5 Pro (Ai Studio)",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro Preview (Ai Studio)",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Claude Haiku 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Flash Preview (Ai Studio)",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Claude Haiku 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "Kimi K2 Thinking",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Kimi K2 Thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "Deepeek V3.2 Thinking",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Deepeek V3.2 Thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 3 Pro (Gemini App)",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Claude Haiku 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Extended thinking",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "GPT 5.2 Extended thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "Qwen 3 Max Thinking",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Qwen 3 Max Thinking",
+      "secondJudgeMWinner": "Qwen 3 Max Thinking"
+    },
+    {
+      "modelA": "Qwen 3 Max Thinking",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Flash Preview-09-2025",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Gemini 2.5 Flash Preview-09-2025",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Gemini 2.5 Flash Preview-09-2025",
+      "secondJudgeMWinner": "Gemini 2.5 Flash Preview-09-2025"
+    },
+    {
+      "modelA": "Grok 4.1",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Grok 4.1",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Claude Haiku 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Instant",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Instant",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Claude Haiku 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "GLM-4.6V",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Claude Haiku 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "GLM-4.6V",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Pro Extended thinking",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "GPT 5.2 Pro Extended thinking",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "GPT 5.2 Pro Extended thinking",
+      "secondJudgeMWinner": "GPT 5.2 Pro Extended thinking"
+    },
+    {
+      "modelA": "GPT 5.1 Extended thinking",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "GPT 5.1 Extended thinking",
+      "secondJudgeMWinner": "Claude Haiku 4.5 Thinking"
+    },
+    {
+      "modelA": "GPT 5.1 Extended thinking",
+      "modelB": "Claude Sonnet 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    },
+    {
+      "modelA": "Claude Sonnet 4.5 Thinking",
+      "modelB": "Claude Haiku 4.5 Thinking",
+      "mimoWinner": "Claude Sonnet 4.5 Thinking",
+      "secondJudgeMWinner": "Claude Sonnet 4.5 Thinking"
+    }
+  ]
+}

@@ -8,13 +8,13 @@
         "web"
     ],
     "scripts": {
-        "dev": "npm run dev --workspace=web",
-        "dev:cli": "npm run dev --workspace=cli",
-        "dev:web": "npm run dev --workspace=web",
-        "dev:all": "concurrently \"npm run dev:cli\" \"npm run dev:web\"",
-        "build": "npm run build --workspaces",
-        "build:cli": "npm run build --workspace=cli",
-        "build:web": "npm run build --workspace=web",
+        "dev": "bun run --cwd web dev",
+        "dev:cli": "bun run --cwd cli dev",
+        "dev:web": "bun run --cwd web dev",
+        "dev:all": "concurrently \"bun run --cwd cli dev\" \"bun run --cwd web dev\"",
+        "build": "bun run --cwd cli build && bun run --cwd web build",
+        "build:cli": "bun run --cwd cli build",
+        "build:web": "bun run --cwd web build",
         "clean": "npm run clean --workspaces --if-present",
         "install:all": "npm install"
     },
