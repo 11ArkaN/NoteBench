@@ -7,21 +7,35 @@ import { TokenCountChart, OverallScoreChart, RadarComparisonChart } from '@/comp
 import { ComparativeAnalysis } from '@/components/ComparativeAnalysis';
 
 async function getBenchmarkData(): Promise<BenchmarkResult | null> {
+  const candidateDataDirs = [
+    path.join(process.cwd(), 'public', 'data'),
+    path.join(process.cwd(), 'web', 'public', 'data'),
+  ];
+
   try {
-    const dataDir = path.join(process.cwd(), 'public', 'data');
-    const files = await fs.readdir(dataDir);
-    const jsonFiles = files.filter(f => f.endsWith('.json'));
+    for (const dataDir of candidateDataDirs) {
+      try {
+        const files = await fs.readdir(dataDir);
+        const jsonFiles = files.filter(f => f.endsWith('.json'));
 
-    if (jsonFiles.length === 0) return null;
+        if (jsonFiles.length === 0) {
+          continue;
+        }
 
-    const latestFile = jsonFiles.sort().reverse()[0];
-    const content = await fs.readFile(path.join(dataDir, latestFile), 'utf-8');
-    const data = JSON.parse(content) as BenchmarkResult;
+        const latestFile = jsonFiles.sort().reverse()[0];
+        const content = await fs.readFile(path.join(dataDir, latestFile), 'utf-8');
+        const data = JSON.parse(content) as BenchmarkResult;
 
-    // Recalculate scores with token-based multiplier
-    data.models = recalculateWithTokenMultiplier(data.models);
+        // Recalculate scores with token-based multiplier
+        data.models = recalculateWithTokenMultiplier(data.models);
 
-    return data;
+        return data;
+      } catch {
+        continue;
+      }
+    }
+
+    return null;
   } catch {
     return null;
   }
