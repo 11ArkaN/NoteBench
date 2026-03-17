@@ -18,11 +18,6 @@ export interface RunResult {
     tokenCount: number;
     wordCount: number;
     characterCount: number;
-    output: string;
-    judges?: {
-        mimo?: JudgeResult;
-        gemini?: JudgeResult;
-    };
     averageScores?: Scores;
 }
 
@@ -40,7 +35,6 @@ export interface BenchmarkResult {
     benchmarkId: string;
     benchmarkName: string;
     createdAt: string;
-    generationPrompt?: string;
     models: ModelResult[];
     comparativeAnalysis?: string;
 }

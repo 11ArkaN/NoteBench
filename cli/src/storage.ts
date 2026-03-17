@@ -1,6 +1,6 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
-import type { BenchmarkResult, ModelResult, RunResult, PairwiseComparison } from './types.js';
+import type { BenchmarkResult, ModelResult, PairwiseComparison, Scores } from './types.js';
 import { getGenerationPrompt } from './prompts.js';
 
 const BENCHMARKS_DIR = path.join(process.cwd(), 'benchmarks');
@@ -215,7 +215,41 @@ ${comparison.secondJudgeMReasoning || 'N/A'}
     await saveBenchmark(benchmark);
 }
 
-function buildWebsiteExport(benchmark: BenchmarkResult): BenchmarkResult {
+interface PublicRunResult {
+    runNumber: number;
+    tokenCount: number;
+    wordCount: number;
+    characterCount: number;
+    averageScores?: Scores;
+}
+
+interface PublicModelResult {
+    modelName: string;
+    runs: PublicRunResult[];
+    averageTokenCount?: number;
+    averageWordCount?: number;
+    averageCharacterCount?: number;
+    finalScores?: Scores;
+    comparativeRanking?: number;
+}
+
+interface PublicPairwiseComparison {
+    modelA: string;
+    modelB: string;
+    mimoWinner?: string;
+    secondJudgeMWinner?: string;
+}
+
+interface PublicBenchmarkExport {
+    benchmarkId: string;
+    benchmarkName: string;
+    createdAt: string;
+    models: PublicModelResult[];
+    comparativeAnalysis?: string;
+    pairwiseComparisons?: PublicPairwiseComparison[];
+}
+
+function buildWebsiteExport(benchmark: BenchmarkResult): PublicBenchmarkExport {
     return {
         benchmarkId: benchmark.benchmarkId,
         benchmarkName: benchmark.benchmarkName,
@@ -227,7 +261,6 @@ function buildWebsiteExport(benchmark: BenchmarkResult): BenchmarkResult {
                 tokenCount: run.tokenCount,
                 wordCount: run.wordCount,
                 characterCount: run.characterCount,
-                output: '',
                 averageScores: run.averageScores
             })),
             averageTokenCount: model.averageTokenCount,

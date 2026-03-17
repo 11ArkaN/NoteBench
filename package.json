@@ -1,8 +1,12 @@
 {
     "name": "notebench",
     "version": "1.0.0",
-    "description": "AI Model Benchmarking for Lecture Note Generation",
-    "private": true,
+    "description": "Benchmarking AI models on generating comprehensive lecture notes",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/11ArkaN/NoteBench.git"
+    },
     "workspaces": [
         "cli",
         "web"
